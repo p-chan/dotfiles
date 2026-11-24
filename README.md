@@ -94,6 +94,7 @@ GUI アプリの一覧です。
 | Google Chrome       | Homebrew     | ☐                | —                                  | [docs/apps/chrome.md](docs/apps/chrome.md)                           |
 | Google Japanese IME | Homebrew     | ☐                | —                                  | [docs/apps/google-japanese-ime.md](docs/apps/google-japanese-ime.md) |
 | Handy               | Homebrew     | ✅               | —                                  | [docs/apps/handy.md](docs/apps/handy.md)                             |
+| Helium              | Homebrew     | ☐                | —                                  | —                                                                    |
 | iStat Menus         | Homebrew     | ✅               | —                                  | [docs/apps/istat-menus.md](docs/apps/istat-menus.md)                 |
 | Karabiner-Elements  | Homebrew     | ✅               | `~/.config/karabiner`              | —                                                                    |
 | Mimestream          | Homebrew     | ☐                | —                                  | —                                                                    |

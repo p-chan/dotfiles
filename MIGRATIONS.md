@@ -92,3 +92,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 ### 2026-11-24 sheldon が依存する openssl@3 を追加
 
 `dots up` を実行する。
+
+### 2026-11-24 Helium を追加
+
+対象: `desktop`
+
+`dots up` を実行する。
