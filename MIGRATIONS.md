@@ -98,3 +98,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 `dots up` を実行する。
+
+### 2026-11-30 Dock の Arc を Helium に置き換え
+
+対象: `desktop`
+
+`mise run -C "$HOME" bootstrap-desktop` を実行する。Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
