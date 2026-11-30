@@ -99,7 +99,7 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 
 `dots up` を実行する。
 
-### 2026-11-30 Dock の Arc を Helium に置き換え
+### 2026-11-30 Dock に Helium を追加
 
 対象: `desktop`
 
