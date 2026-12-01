@@ -122,3 +122,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 `mise run -C "$HOME" bootstrap-desktop` を実行する。Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
+
+### 2026-12-01 既定のブラウザを Zen Browser に変更
+
+対象: `desktop`
+
+`defaultbrowser zen` を実行し、確認のダイアログで Zen を選ぶ。
