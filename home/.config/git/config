@@ -43,6 +43,12 @@
   smudge = /bin/bash \"$HOME/.config/git/filters/claude-settings.sh\" smudge
   required = true
 
+# core.hooksPath と違い、リポジトリの .git/hooks のフックと併せて実行される（Git 2.54 以降）
+# PATH に mise がない GUI クライアントでコミットできなくならないよう、gitleaks がなければスキップする
+[hook "gitleaks"]
+  event = pre-commit
+  command = "if command -v gitleaks >/dev/null 2>&1; then gitleaks git --pre-commit --staged --redact --verbose --no-banner --log-level warn; else echo 'warning: gitleaks が見つからないので、秘密情報の確認をスキップしました' >&2; fi"
+
 [ghq]
   root = ~/src
 
