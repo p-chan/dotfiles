@@ -102,6 +102,7 @@ GUI アプリの一覧です。
 | Tinycast            | Homebrew     | ✅               | `~/.config/tinycast/settings.json` | [docs/apps/tinycast.md](docs/apps/tinycast.md)                       |
 | Xcode               | 手動         | ☐                | —                                  | [docs/apps/xcode.md](docs/apps/xcode.md)                             |
 | Zed                 | Homebrew     | ☐                | `~/.config/zed/settings.json`      | —                                                                    |
+| Zen Browser         | Homebrew     | ☐                | —                                  | —                                                                    |
 
 新しいマシンを使える状態にするまでに必要なアプリは、ごく一部です。
 他のドキュメントからリンクしている認証情報とライセンスキーのための 1Password、他のサービスにサインインするためのメインのブラウザである Arc、キーボードの入力のための Karabiner-Elements と Google Japanese IME、ランチャーの Tinycast があれば十分です。
