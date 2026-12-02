@@ -15,6 +15,28 @@ autohide = true
 "com.apple.AppleMultitouchTrackpad" = { Clicking = true, TrackpadThreeFingerTapGesture = 0 }
 "com.apple.driver.AppleBluetoothMultitouch.trackpad" = { Clicking = true, TrackpadThreeFingerTapGesture = 0 }
 
+# Rex の設定画面で変えた項目。キー名は公開された仕様ではないので、設定画面で変えたあと defaults read の差分で調べる
+# カスタムテーマ（Workspace.customThemes）はバイナリの値なので、bootstrap-desktop タスクで書き込む
+[bootstrap.macos.defaults."com.superlogical.rex"]
+"Workspace.activePaneBorderTransition" = "off"
+"Workspace.animationStyle" = "off"
+"Workspace.appearance" = "dark"
+"Workspace.darkThemeID" = "custom-044CB15C-2D4F-4103-B18B-7ACC004C5EAE"
+"Workspace.darkUsesExtendedThemePalette" = true
+"Workspace.interfaceStyle" = "blendTheme"
+"Workspace.paneHeaderVisibility" = "never"
+"Workspace.showsActivePaneBorder" = true
+"Workspace.showsPaneHeaders" = false
+"Workspace.sidebarPosition" = "left"
+"Workspace.tabBarEdge" = "top"
+"Workspace.tabStyle" = "vertical"
+"Workspace.terminalCopyOnSelect" = true
+"Workspace.terminalFontName" = "Source Han Code JP"
+"Workspace.terminalFontPointSize" = 13.0
+"Workspace.terminalFontSmoothing" = true
+"Workspace.toolbarBehavior" = "alwaysShow"
+"Workspace.usesPaneGlass" = true
+
 [bootstrap.hooks]
 pre-packages = 'if command -v brew >/dev/null 2>&1; then brew bundle --file="$(mise settings get dotfiles.root)/.config/homebrew/profiles/Brewfile.desktop"; fi'
 final = 'mise run -C "$HOME" bootstrap-desktop'
@@ -30,6 +52,7 @@ requires_tools = true
 "~/.config/ghostty" = {}
 "~/.config/karabiner" = {}
 "~/.config/mxm" = {}
+"~/.config/rex" = {}
 "~/.config/tinycast/settings.json" = {}
 # Zed は生成した状態（prompts/、themes/）を ~/.config/zed に書き込むので、ディレクトリ全体ではなく settings.json だけをリンクする
 "~/.config/zed/settings.json" = {}
