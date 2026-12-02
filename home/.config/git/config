@@ -43,6 +43,10 @@
   smudge = /bin/bash \"$HOME/.config/git/filters/claude-settings.sh\" smudge
   required = true
 
+[hook "gitleaks"]
+  event = pre-commit
+  command = gitleaks git --pre-commit --staged --redact --verbose --no-banner --log-level warn
+
 [ghq]
   root = ~/src
 

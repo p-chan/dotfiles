@@ -128,3 +128,7 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 `defaultbrowser zen` を実行し、確認のダイアログで Zen を選ぶ。
+
+### 2026-12-01 gitleaks を追加し、コミット前に秘密情報を確かめる
+
+`mise install github:gitleaks/gitleaks` を実行する。Git のフックは git pull で有効になり、Git 2.54 以降ですべてのリポジトリの pre-commit で gitleaks が実行される。
