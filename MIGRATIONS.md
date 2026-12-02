@@ -132,3 +132,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 ### 2026-12-01 gitleaks を追加し、コミット前に秘密情報を確かめる
 
 `mise install github:gitleaks/gitleaks` を実行する。Git のフックは git pull で有効になり、Git 2.54 以降ですべてのリポジトリの pre-commit で gitleaks が実行される。
+
+### 2026-12-03 Rex の設定を管理
+
+対象: `desktop`
+
+`~/.config/rex` がすでにあると衝突するので、中身を退避して削除してから `mise bootstrap` を実行し、`~/.config/rex` をリンクする。`mise bootstrap macos defaults apply` を実行し、`mise run -C "$HOME" bootstrap-desktop` を実行する。Rex の設定画面で変えた外観やフォントなどの設定と、カスタムテーマは上書きされる。Rex を起動中なら、終了してから実行し、あとで起動し直す。bootstrap-desktop は Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
