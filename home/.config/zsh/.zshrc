@@ -67,6 +67,16 @@ else
   }
 fi
 
+# ghq get は常に SSH で clone する（ghq には SSH を既定にする設定がない）
+ghq() {
+  if [[ "${1-}" == get ]]; then
+    shift
+    command ghq get -p "$@"
+  else
+    command ghq "$@"
+  fi
+}
+
 _fzf_colors=(
   --color=fg:#abb2bf,fg+:#ffffff,bg:#282c34,bg+:#3e4452
   --color=hl:#61afef,hl+:#61afef,info:#abb2bf,marker:#61afef
