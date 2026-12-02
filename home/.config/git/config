@@ -28,6 +28,16 @@
 [pull]
   rebase = false
 
+# HTTPS の認証に gh のトークンを使う（gh auth setup-git の設定）
+# 空の helper で、ほかに設定されたヘルパーを無効にする
+[credential "https://github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+  helper =
+  helper = !gh auth git-credential
+
 [filter "lfs"]
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f
