@@ -138,3 +138,7 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 `~/.config/rex` がすでにあると衝突するので、中身を退避して削除してから `mise bootstrap` を実行し、`~/.config/rex` をリンクする。`mise bootstrap macos defaults apply` を実行し、`mise run -C "$HOME" bootstrap-desktop` を実行する。Rex の設定画面で変えた外観やフォントなどの設定と、カスタムテーマは上書きされる。Rex を起動中なら、終了してから実行し、あとで起動し直す。bootstrap-desktop は Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
+
+### 2026-12-04 setup-issue-templates スキルを追加し、personal-github の Issue のリファレンスを整理
+
+`agent-skills install setup-issue-templates` を実行する。personal-github の `create-issue`、`clarify-issue`、fallback のテンプレートは git pull で削除される。

@@ -56,6 +56,11 @@
       "path": "skills/playwright-cli-screenshot",
       "commit": "c42ac0daeceb0957be72912a0cad9a057243fd31"
     },
+    "setup-issue-templates": {
+      "source": "https://github.com/p-chan/skills.git",
+      "path": "skills/setup-issue-templates",
+      "commit": "ec9841ba9c45e5f56a9fb72b3d5297cfe6cf835c"
+    },
     "setup-node-version": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/setup-node-version",
