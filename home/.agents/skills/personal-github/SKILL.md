@@ -15,8 +15,7 @@ compatibility: gh、jq、curl が必要です
 - `use-gh` - GitHub のリソースを読み書きするとき
 - `create-pr` - PR を作成するとき
 - `merge-pr` - PR をマージするとき
-- `create-issue` - Issue を「作って」「起票して」などと依頼されたとき
-- `clarify-issue` - 既存の Issue を「整理して」「書き直して」などと依頼されたとき
+- `write-issue` - Issue を作成・編集するとき
 - `link-issue-relationships` - Issue が他の Issue と親子・依存・関連の関係にあるとき
 - `request-copilot-review` - Copilot にレビューを依頼するとき
 - `upload-attachment` - Issue や PR にファイルを添付するとき
