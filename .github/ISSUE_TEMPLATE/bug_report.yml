@@ -1,0 +1,35 @@
+name: バグ報告
+description: 期待どおりに動かないことを報告する
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: 発生している問題
+      description: 何が起きているか。エラーメッセージがあれば貼る
+  - type: textarea
+    attributes:
+      label: 再現手順
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    attributes:
+      label: 期待する動作
+      description: 本来どう動くべきか
+  - type: textarea
+    attributes:
+      label: 環境
+      description: OS、ランタイム、このプロジェクトのバージョンなど
+  - type: textarea
+    attributes:
+      label: 原因の仮説
+      description: 分かっていれば書く
+  - type: textarea
+    attributes:
+      label: 完了条件
+      description: 何を満たせば完了か
+  - type: textarea
+    attributes:
+      label: 補足
+      description: ログ、スクリーンショット、関連する Issue など

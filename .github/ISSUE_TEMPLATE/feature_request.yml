@@ -1,0 +1,31 @@
+name: 機能の提案・改善
+description: 新しい機能、既存の機能の改善、リファクタリングなどを提案する
+body:
+  - type: textarea
+    attributes:
+      label: 背景・目的
+      description: なぜ必要か。誰のどんな課題を解決するか
+  - type: textarea
+    attributes:
+      label: 期待する状態
+      description: 実現したあと、どうなっていてほしいか
+  - type: textarea
+    attributes:
+      label: スコープ
+      description: 今回やること
+  - type: textarea
+    attributes:
+      label: スコープ外
+      description: 今回は対象外とすること
+  - type: textarea
+    attributes:
+      label: 完了条件
+      description: 何を満たせば完了か
+  - type: textarea
+    attributes:
+      label: 未確認事項
+      description: まだ決まっていないこと
+  - type: textarea
+    attributes:
+      label: 補足
+      description: 参考 URL、スクリーンショット、関連する Issue など
