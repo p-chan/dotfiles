@@ -98,7 +98,7 @@ GUI アプリの一覧です。
 | iStat Menus         | Homebrew     | ✅               | —                                  | [docs/apps/istat-menus.md](docs/apps/istat-menus.md)                 |
 | Karabiner-Elements  | Homebrew     | ✅               | `~/.config/karabiner`              | —                                                                    |
 | Mimestream          | Homebrew     | ☐                | —                                  | —                                                                    |
-| Rex                 | 手動         | ☐                | `~/.config/rex`                    | [docs/apps/rex.md](docs/apps/rex.md)                                 |
+| Rex                 | Homebrew     | ☐                | `~/.config/rex`                    | —                                                                    |
 | Slack               | Homebrew     | ✅               | —                                  | [docs/apps/slack.md](docs/apps/slack.md)                             |
 | Tinycast            | Homebrew     | ✅               | `~/.config/tinycast/settings.json` | [docs/apps/tinycast.md](docs/apps/tinycast.md)                       |
 | Xcode               | 手動         | ☐                | —                                  | [docs/apps/xcode.md](docs/apps/xcode.md)                             |

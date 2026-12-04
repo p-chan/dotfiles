@@ -142,3 +142,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 ### 2026-12-04 setup-issue-templates スキルを追加し、personal-github の Issue のリファレンスを整理
 
 `agent-skills install setup-issue-templates` を実行する。personal-github の `create-issue`、`clarify-issue`、fallback のテンプレートは git pull で削除される。
+
+### 2026-12-04 Rex を Homebrew でインストール
+
+対象: `desktop`
+
+手動でインストールした `/Applications/Rex.app` を Homebrew の管理下に置くため、`brew install --cask --adopt rex-app` を実行する。アプリはそのまま使われ、設定は変わらない。
