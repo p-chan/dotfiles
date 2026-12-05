@@ -148,3 +148,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 手動でインストールした `/Applications/Rex.app` を Homebrew の管理下に置くため、`brew install --cask --adopt rex-app` を実行する。アプリはそのまま使われ、設定は変わらない。
+
+### 2026-12-05 グローバルホットキーを Ghostty から Rex に移す
+
+対象: `desktop`
+
+Rex は `init.lua` の変更を自動で読み込まないので、`rex config reload` を実行して Option + Space のホットキーを有効にする。`rex keymap` に `alt+space  client.visibility.toggle` が出れば反映されている。Ghostty を起動中なら、外したはずの Option + Space が古い設定のまま残るので、終了してから起動し直す。
