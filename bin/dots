@@ -19,7 +19,7 @@ dots_up() {
 
   echo "\nUpdating Homebrew..."
   brew update
-  brew upgrade
+  brew upgrade --yes
 
   echo "\nUpdating mise..."
   mise self-update --yes
