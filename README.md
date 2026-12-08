@@ -84,7 +84,9 @@ GUI アプリの一覧です。
 | Arc                 | Homebrew     | ☐                | —                                  | [docs/apps/arc.md](docs/apps/arc.md)                                 |
 | ChatGPT             | Homebrew     | ☐                | —                                  | —                                                                    |
 | Claude              | Homebrew     | ☐                | —                                  | —                                                                    |
+| ClaudeMelt          | Homebrew     | ✅               | `~/.config/claudemelt`             | —                                                                    |
 | CleanShot X         | Homebrew     | ✅               | —                                  | —                                                                    |
+| CodexMelt           | Homebrew     | ✅               | `~/.config/codexmelt`              | —                                                                    |
 | Cyberduck           | Homebrew     | ☐                | —                                  | —                                                                    |
 | Docker Desktop      | Homebrew     | ✅               | —                                  | —                                                                    |
 | Fantastical         | Homebrew     | ✅               | —                                  | [docs/apps/fantastical.md](docs/apps/fantastical.md)                 |
