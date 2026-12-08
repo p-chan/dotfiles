@@ -154,3 +154,9 @@ sudo pkgutil --forget com.logi.installer.pluginservice.media.package
 対象: `desktop`
 
 Rex は `init.lua` の変更を自動で読み込まないので、`rex config reload` を実行して Option + Space のホットキーを有効にする。`rex keymap` に `alt+space  client.visibility.toggle` が出れば反映されている。Ghostty を起動中なら、外したはずの Option + Space が古い設定のまま残るので、終了してから起動し直す。
+
+### 2026-12-08 ClaudeMelt と CodexMelt を追加
+
+対象: `desktop`
+
+`~/.config/claudemelt` と `~/.config/codexmelt` がすでにあると衝突するので、中身を退避して削除してから `mise bootstrap` を実行し、2つのディレクトリをリンクする。そのあと `dots up` を実行して、2つのアプリをインストールする。手動でインストールしたアプリが `/Applications` にあるときは、先に削除しておく。アプリを起動中なら、設定の変更は自動で読み込まれる。
