@@ -7,6 +7,10 @@ karabiner.json
 # Tinycast（アプリが書き換える）
 home/.config/tinycast/settings.json
 
+# ClaudeMelt と CodexMelt（アプリが書き換える）
+home/.config/claudemelt/config.json
+home/.config/codexmelt/config.json
+
 # gh skill で取り込んだ外部のスキル
 .agents/skills/
 

@@ -49,6 +49,8 @@ restart = "always"
 requires_tools = true
 
 [dotfiles]
+"~/.config/claudemelt" = {}
+"~/.config/codexmelt" = {}
 "~/.config/ghostty" = {}
 "~/.config/karabiner" = {}
 "~/.config/mxm" = {}
