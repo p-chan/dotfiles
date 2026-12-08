@@ -160,3 +160,9 @@ Rex は `init.lua` の変更を自動で読み込まないので、`rex config r
 対象: `desktop`
 
 `~/.config/claudemelt` と `~/.config/codexmelt` がすでにあると衝突するので、中身を退避して削除してから `mise bootstrap` を実行し、2つのディレクトリをリンクする。そのあと `dots up` を実行して、2つのアプリをインストールする。手動でインストールしたアプリが `/Applications` にあるときは、先に削除しておく。アプリを起動中なら、設定の変更は自動で読み込まれる。
+
+### 2026-12-08 CodexBar を削除
+
+対象: `desktop`
+
+CodexBar を終了してから `brew uninstall --cask codexbar` を実行する。ほかに `steipete/tap` を使っていなければ、`brew untap steipete/tap` も実行する。

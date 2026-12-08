@@ -85,7 +85,6 @@ GUI アプリの一覧です。
 | ChatGPT             | Homebrew     | ☐                | —                                  | —                                                                    |
 | Claude              | Homebrew     | ☐                | —                                  | —                                                                    |
 | CleanShot X         | Homebrew     | ✅               | —                                  | —                                                                    |
-| CodexBar            | Homebrew     | ✅               | —                                  | —                                                                    |
 | Cyberduck           | Homebrew     | ☐                | —                                  | —                                                                    |
 | Docker Desktop      | Homebrew     | ✅               | —                                  | —                                                                    |
 | Fantastical         | Homebrew     | ✅               | —                                  | [docs/apps/fantastical.md](docs/apps/fantastical.md)                 |
