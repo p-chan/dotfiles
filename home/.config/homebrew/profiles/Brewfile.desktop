@@ -1,10 +1,13 @@
 # Homebrew では、公式でない tap を明示的に信頼する必要がある（tap trust）
 # tap 全体ではなく、実際に使う cask だけを信頼する
+tap "p-chan/tap", trusted: { cask: ["claudemelt", "codexmelt"] }
 tap "steipete/tap", trusted: { cask: "codexbar" }
 cask "1password"
 cask "arc"
+cask "claudemelt"
 cask "cleanshot"
 cask "codexbar"
+cask "codexmelt"
 cask "cyberduck"
 cask "fantastical"
 cask "figma"
