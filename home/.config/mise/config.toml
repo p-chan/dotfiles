@@ -95,6 +95,15 @@ fi
 "brew:vim" = "latest"
 "brew:zsh" = "latest"
 
+# tailscaled は VPN のネットワークインターフェースを作るので、root の LaunchDaemon として常時起動する
+[bootstrap.macos.launchd.daemons.tailscaled]
+program = "/opt/homebrew/opt/tailscale/bin/tailscaled"
+run_at_load = true
+keep_alive = true
+stdout_path = "/var/log/tailscaled.log"
+stderr_path = "/var/log/tailscaled.log"
+requires_paths = ["/opt/homebrew/opt/tailscale/bin/tailscaled"]
+
 [dotfiles]
 "~/.agents" = {}
 "~/.claude/CLAUDE.md" = {}
