@@ -11,6 +11,11 @@
       "path": "skills/codex-review",
       "commit": "c42ac0daeceb0957be72912a0cad9a057243fd31"
     },
+    "copilot-review": {
+      "source": "https://github.com/p-chan/skills.git",
+      "path": "skills/copilot-review",
+      "commit": "a4cc9ec9b61000daae2e4b2e3d44cf035d19a1eb"
+    },
     "dependencies": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/dependencies",

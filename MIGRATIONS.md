@@ -166,3 +166,7 @@ Rex は `init.lua` の変更を自動で読み込まないので、`rex config r
 対象: `desktop`
 
 CodexBar を終了してから `brew uninstall --cask codexbar` を実行する。ほかに `steipete/tap` を使っていなければ、`brew untap steipete/tap` も実行する。
+
+### 2026-12-10 copilot-review スキルを追加
+
+`agent-skills install copilot-review` を実行する。
