@@ -12,21 +12,27 @@ interface Fixture {
   root: string;
   statePath: string;
   sudoLogPath: string;
-  sshStatePath: string;
+  portStateDir: string;
   openLogPath: string;
 }
 
-async function createFixture(sleep: number, autorestart: number, remoteLogin = true): Promise<Fixture> {
+async function createFixture(
+  sleep: number,
+  autorestart: number,
+  sharing: { remoteLogin?: boolean; screenSharing?: boolean } = {},
+): Promise<Fixture> {
   const root = await mkdtemp(join(tmpdir(), "bootstrap-server-"));
   const binDir = join(root, "bin");
   const statePath = join(root, "pmset-state");
   const sudoLogPath = join(root, "sudo-log");
-  const sshStatePath = join(root, "ssh-state");
+  const portStateDir = join(root, "ports");
   const openLogPath = join(root, "open-log");
   await mkdir(binDir);
+  await mkdir(portStateDir);
   await writeFile(statePath, powerSettings(sleep, autorestart));
   await writeFile(sudoLogPath, "");
-  await writeFile(sshStatePath, remoteLogin ? "on" : "off");
+  await writeFile(join(portStateDir, "22"), (sharing.remoteLogin ?? true) ? "on" : "off");
+  await writeFile(join(portStateDir, "5900"), (sharing.screenSharing ?? true) ? "on" : "off");
   await writeFile(openLogPath, "");
 
   await writeExecutable(
@@ -55,18 +61,20 @@ fi
   await writeExecutable(
     join(binDir, "nc"),
     `#!/bin/bash
-[ "$(<"$SSH_STATE")" = "on" ]
+[ "$(<"$PORT_STATE_DIR/\${!#}")" = "on" ]
 `,
   );
   await writeExecutable(
     join(binDir, "open"),
     `#!/bin/bash
 printf '%s\\n' "$*" >> "$OPEN_LOG"
-printf 'on' > "$SSH_STATE"
+for port in "$PORT_STATE_DIR"/*; do
+  printf 'on' > "$port"
+done
 `,
   );
 
-  return { root, statePath, sudoLogPath, sshStatePath, openLogPath };
+  return { root, statePath, sudoLogPath, portStateDir, openLogPath };
 }
 
 function powerSettings(sleep: number, autorestart: number): string {
@@ -89,7 +97,7 @@ function runTask(fixture: Fixture, apply: boolean): { code: number; stderr: stri
       PMSET_STATE: fixture.statePath,
       SUDO_APPLY: String(apply),
       SUDO_LOG: fixture.sudoLogPath,
-      SSH_STATE: fixture.sshStatePath,
+      PORT_STATE_DIR: fixture.portStateDir,
       OPEN_LOG: fixture.openLogPath,
     },
     encoding: "utf8",
@@ -132,17 +140,24 @@ test("bootstrap-server", async (t) => {
     }
   });
 
-  await t.test("opens Sharing settings and waits for Remote Login", async () => {
-    const fixture = await createFixture(0, 1, false);
-    try {
-      assert.equal(runTask(fixture, false).code, 0);
-      assert.equal(
-        await readFile(fixture.openLogPath, "utf8"),
-        "x-apple.systempreferences:com.apple.Sharing-Settings.extension\n",
-      );
-      assert.equal(await readFile(fixture.sshStatePath, "utf8"), "on");
-    } finally {
-      await rm(fixture.root, { recursive: true });
-    }
-  });
+  for (const [name, sharing] of [
+    ["Remote Login", { remoteLogin: false }],
+    ["Screen Sharing", { screenSharing: false }],
+    ["Remote Login and Screen Sharing", { remoteLogin: false, screenSharing: false }],
+  ] as const) {
+    await t.test(`opens Sharing settings once and waits for ${name}`, async () => {
+      const fixture = await createFixture(0, 1, sharing);
+      try {
+        assert.equal(runTask(fixture, false).code, 0);
+        assert.equal(
+          await readFile(fixture.openLogPath, "utf8"),
+          "x-apple.systempreferences:com.apple.Sharing-Settings.extension\n",
+        );
+        assert.equal(await readFile(join(fixture.portStateDir, "22"), "utf8"), "on");
+        assert.equal(await readFile(join(fixture.portStateDir, "5900"), "utf8"), "on");
+      } finally {
+        await rm(fixture.root, { recursive: true });
+      }
+    });
+  }
 });

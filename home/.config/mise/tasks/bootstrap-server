@@ -32,11 +32,22 @@ if [ "$current_sleep" != "0" ] || [ "$current_autorestart" != "1" ]; then
   fi
 fi
 
-if ! nc -z -w 1 127.0.0.1 22 >/dev/null 2>&1; then
-  echo "Enable Remote Login in System Settings > General > Sharing, then return here."
+is_listening() {
+  nc -z -w 1 127.0.0.1 "$1" >/dev/null 2>&1
+}
+
+# Remote Login（SSH）は 22 番、Screen Sharing は 5900 番で待ち受ける
+missing=()
+is_listening 22 || missing+=("Remote Login")
+is_listening 5900 || missing+=("Screen Sharing")
+
+if [ "${#missing[@]}" -gt 0 ]; then
+  for name in "${missing[@]}"; do
+    echo "Enable $name in System Settings > General > Sharing, then return here."
+  done
   open 'x-apple.systempreferences:com.apple.Sharing-Settings.extension'
 
-  until nc -z -w 1 127.0.0.1 22 >/dev/null 2>&1; do
+  until is_listening 22 && is_listening 5900; do
     sleep 2
   done
 fi

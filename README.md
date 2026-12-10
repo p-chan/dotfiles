@@ -62,7 +62,7 @@ DOTFILES_PROFILES=desktop,server \
 mise bootstrap
 ```
 
-`server` プロファイルは、AC 電源接続時のアイドルによるシステムスリープを無効にし、停電後の自動再起動を有効にしたうえで、System Settings で Remote Login が有効になるまで待機します。
+`server` プロファイルは、AC 電源接続時のアイドルによるシステムスリープを無効にし、停電後の自動再起動を有効にしたうえで、System Settings で Remote Login（SSH）と Screen Sharing（画面共有）が有効になるまで待機します。
 初回の適用には管理者パスワードが必要です。
 これらの設定だけを適用するときは、`mise run bootstrap-server` を実行します。
 プロファイルを外すと、その設定は管理対象から外れますが、パッケージのアンインストールや macOS の設定の復元は自動では行いません。
