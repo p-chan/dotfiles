@@ -176,3 +176,7 @@ CodexBar を終了してから `brew uninstall --cask codexbar` を実行する�
 対象: `server`
 
 `mise run -C "$HOME" bootstrap-server` を実行する。Screen Sharing が無効なら System Settings の Sharing が開くので、Screen Sharing を有効にする。電源の設定もあわせて再度確認され、ずれていれば管理者パスワードを求められる。
+
+### 2026-12-11 tailscaled を LaunchDaemon として常時起動する
+
+`mise bootstrap macos launchd-daemons apply` を実行する。`/Library/LaunchDaemons/dev.mise.tailscaled.plist` を書き込むため、管理者パスワードを求められる。初めて使うマシンでは、続けて `tailscale up` を実行してログインする。
