@@ -179,4 +179,4 @@ CodexBar を終了してから `brew uninstall --cask codexbar` を実行する�
 
 ### 2026-12-11 tailscaled を LaunchDaemon として常時起動する
 
-`mise bootstrap macos launchd-daemons apply` を実行する。`/Library/LaunchDaemons/dev.mise.tailscaled.plist` を書き込むため、管理者パスワードを求められる。初めて使うマシンでは、続けて `tailscale up` を実行してログインする。
+`brew services` で tailscale を起動しているマシンでは、二重起動を防ぐため先に `sudo brew services stop tailscale` を実行する。停止した時点で Tailscale 経由の接続は切れるので、LAN 内の SSH や画面共有など Tailscale を通さない経路か、マシンの前で操作する。そのうえで `mise bootstrap macos launchd-daemons apply` を実行する。`/Library/LaunchDaemons/dev.mise.tailscaled.plist` を書き込むため、管理者パスワードを求められる。初めて使うマシンでは、続けて `tailscale up` を実行してログインする。
