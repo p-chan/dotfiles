@@ -176,3 +176,9 @@ CodexBar を終了してから `brew uninstall --cask codexbar` を実行する�
 対象: `server`
 
 `mise run -C "$HOME" bootstrap-server` を実行する。Screen Sharing が無効なら System Settings の Sharing が開くので、Screen Sharing を有効にする。電源の設定もあわせて再度確認され、ずれていれば管理者パスワードを求められる。
+
+### 2026-12-15 Cra を追加
+
+対象: `desktop`
+
+`dots up` を実行する。
