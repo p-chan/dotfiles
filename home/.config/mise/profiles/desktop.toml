@@ -37,6 +37,11 @@ autohide = true
 "Workspace.toolbarBehavior" = "alwaysShow"
 "Workspace.usesPaneGlass" = true
 
+# Cra の設定画面の Icon で選んだアイコン。値の一覧は Cra のソース（AppIconManager と AppIconComposition）を参照する
+# Cra は起動時にしか読まないので、反映するには Cra を起動し直す
+[bootstrap.macos.defaults."dk.kildahl.cra"]
+appIcon = "original-auto"
+
 [bootstrap.hooks]
 pre-packages = 'if command -v brew >/dev/null 2>&1; then brew bundle --file="$(mise settings get dotfiles.root)/.config/homebrew/profiles/Brewfile.desktop"; fi'
 final = 'mise run -C "$HOME" bootstrap-desktop'
