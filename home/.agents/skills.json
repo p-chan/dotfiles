@@ -9,12 +9,12 @@
     "codex-review": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/codex-review",
-      "commit": "c42ac0daeceb0957be72912a0cad9a057243fd31"
+      "commit": "8af0f034bd13679250a494383f9d543c773758e8"
     },
     "copilot-review": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/copilot-review",
-      "commit": "a4cc9ec9b61000daae2e4b2e3d44cf035d19a1eb"
+      "commit": "8af0f034bd13679250a494383f9d543c773758e8"
     },
     "dependencies": {
       "source": "https://github.com/p-chan/skills.git",
