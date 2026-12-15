@@ -2,9 +2,7 @@
 
 - サインインする
 - サイドバーを右クリックし、Live Folder > GitHub の選択を外す
-- [arc://settings/languages](arc://settings/languages) を開き、Preferred languages を以下の順に設定する
-  1. Japanese
-  2. English (United States)
+- [Chromium 系のブラウザの共通の設定](../chromium.md)をする
 
 ## 設定
 
@@ -56,7 +54,3 @@
   - ✅ Enable Picture in Picture when you leave a video tab
   - ✅ Allow websites to get your theme data
   - ✅ Enable Boosts on websites you visit
-
-## 拡張機能
-
-[Chrome 拡張機能](../chrome-extensions.md) を入れる。

@@ -87,7 +87,7 @@ GUI アプリの一覧です。
 | ClaudeMelt          | Homebrew     | ✅               | `~/.config/claudemelt`             | —                                                                    |
 | CleanShot X         | Homebrew     | ✅               | —                                  | —                                                                    |
 | CodexMelt           | Homebrew     | ✅               | `~/.config/codexmelt`              | —                                                                    |
-| Cra                 | Homebrew     | ☐                | —                                  | —                                                                    |
+| Cra                 | Homebrew     | ☐                | —                                  | [docs/apps/cra.md](docs/apps/cra.md)                                 |
 | Cyberduck           | Homebrew     | ☐                | —                                  | —                                                                    |
 | Docker Desktop      | Homebrew     | ✅               | —                                  | —                                                                    |
 | Fantastical         | Homebrew     | ✅               | —                                  | [docs/apps/fantastical.md](docs/apps/fantastical.md)                 |
