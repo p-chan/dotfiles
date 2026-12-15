@@ -2,7 +2,6 @@
 # tap 全体ではなく、実際に使う cask だけを信頼する
 tap "p-chan/tap", trusted: { cask: ["claudemelt", "codexmelt"] }
 cask "1password"
-cask "arc"
 cask "claudemelt"
 cask "cleanshot"
 cask "codexmelt"

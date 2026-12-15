@@ -81,7 +81,6 @@ GUI アプリの一覧です。
 | アプリ              | インストール | ログイン時に起動 | 設定ファイル                       | ドキュメント                                                         |
 | :------------------ | :----------- | :--------------- | :--------------------------------- | :------------------------------------------------------------------- |
 | 1Password           | Homebrew     | ✅               | —                                  | [docs/apps/1password.md](docs/apps/1password.md)                     |
-| Arc                 | Homebrew     | ☐                | —                                  | [docs/apps/arc.md](docs/apps/arc.md)                                 |
 | ChatGPT             | Homebrew     | ☐                | —                                  | —                                                                    |
 | Claude              | Homebrew     | ☐                | —                                  | —                                                                    |
 | ClaudeMelt          | Homebrew     | ✅               | `~/.config/claudemelt`             | —                                                                    |
