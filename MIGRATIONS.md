@@ -177,8 +177,8 @@ CodexBar を終了してから `brew uninstall --cask codexbar` を実行する�
 
 `mise run -C "$HOME" bootstrap-server` を実行する。Screen Sharing が無効なら System Settings の Sharing が開くので、Screen Sharing を有効にする。電源の設定もあわせて再度確認され、ずれていれば管理者パスワードを求められる。
 
-### 2026-12-15 Cra を追加
+### 2026-12-15 Cra を追加し、Dock に入れる
 
 対象: `desktop`
 
-`dots up` を実行する。
+`dots up` を実行してから、`mise run -C "$HOME" bootstrap-desktop` を実行する。Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
