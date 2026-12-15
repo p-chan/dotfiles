@@ -192,3 +192,9 @@ CodexBar を終了してから `brew uninstall --cask codexbar` を実行する�
 対象: `desktop`
 
 `defaultbrowser cra` を実行し、確認のダイアログで Cra を選ぶ。
+
+### 2026-12-15 Zen Browser と Helium を削除
+
+対象: `desktop`
+
+Zen Browser と Helium を終了してから `brew uninstall --cask zen helium-browser` を実行する。そのあと `mise run -C "$HOME" bootstrap-desktop` を実行する。Dock の項目を入れ直すので、手動で変えた Dock の並びは上書きされ、Dock は再起動する。言語や既定のブラウザなど、このタスクのほかの設定も再度適用される。
