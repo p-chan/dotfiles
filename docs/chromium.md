@@ -4,7 +4,7 @@
 
 ## 言語
 
-言語の設定画面（`chrome://settings/languages`。Arc では `arc://settings/languages`）を開き、以下のように設定する。
+ブラウザで `chrome://settings/languages` を開き、以下のように設定する。
 
 - Preferred languages
   - Websites in your languages
