@@ -36,6 +36,8 @@ autohide = true
 "Workspace.terminalFontSmoothing" = true
 "Workspace.toolbarBehavior" = "alwaysShow"
 "Workspace.usesPaneGlass" = true
+# Settings > General の Remote Control。organize-sessions.lua が、移したタブをアプリに表示させるのに使う
+"rex.client.remoteControl" = true
 
 # Cra の設定画面の Icon で選んだアイコン。値の一覧は Cra のソース（AppIconManager と AppIconComposition）を参照する
 # Cra は起動時にしか読まないので、反映するには Cra を起動し直す
@@ -52,6 +54,15 @@ command = "~/.local/bin/mise exec -- node .config/herdr/services/sync-pane-label
 working_directory = "~"
 restart = "always"
 requires_tools = true
+
+# タブを作業ディレクトリに応じた Rex のセッションへ振り分ける
+# rex はアプリの中にあり PATH に入っていないので、絶対パスで呼ぶ
+# Rex のサーバーが起動していないときに起動させないよう、--autostart=false を付ける（停止中は launchd が再起動を繰り返す）
+[bootstrap.services.rex-organize-sessions]
+scope = "user"
+command = '"~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" --autostart=false do .config/rex/organize-sessions.lua --all'
+working_directory = "~"
+restart = "always"
 
 [dotfiles]
 "~/.config/claudemelt" = {}
