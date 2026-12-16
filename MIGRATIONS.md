@@ -226,3 +226,9 @@ Arc を終了してから `brew uninstall --cask arc` を実行する。その�
 対象: `desktop`
 
 `dots up` を実行して Amber（`amber-rex`）をインストールしてから、`rex config reload` を実行して Amber を読み込ませる。続けて `amber install` を実行すると、rex-ghq が `amber-lock.json` に記録されたコミットでインストールされ、Rex の設定が再読み込みされる。
+
+### 2026-12-16 Rex のタブを作業ディレクトリごとのセッションに振り分ける
+
+対象: `desktop`
+
+`mise bootstrap macos defaults apply` を実行して Rex の Remote Control をオンにし、Rex.app を起動していれば再起動してから、`mise bootstrap services apply` を実行する。ほかの defaults もあわせて再度適用される。サービスは起動した時点で、すべてのタブを作業ディレクトリに応じたセッション（`<org>/<repo>`、`home`、`misc`）に移し、セッションの名前を変える。作業ディレクトリを OSC 7 で知らせる前に起動したシェルのタブは、前面のプロセスの作業ディレクトリで振り分ける。
