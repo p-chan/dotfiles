@@ -93,15 +93,18 @@ zstyle ':fzf-tab:*' fzf-flags $_fzf_colors
 # ターミナルは、新しいタブを同じディレクトリで開くときなどにこれを使う
 function _osc7_pwd() {
   emulate -L zsh
-  setopt extended_glob
+  # $(cd x && pwd) などのサブシェルや、出力をリダイレクトした cd では、出力に混ざるので送らない
+  [[ -t 1 ]] && (( ZSH_SUBSHELL == 0 )) || return 0
   # URL に使えない文字や制御文字をパーセントエンコードする。バイト単位で扱うため LC_ALL=C にする
-  local LC_ALL=C url= ch i
+  local LC_ALL=C url= ch hex i
   for (( i = 1; i <= ${#PWD}; i++ )); do
     ch=${PWD[i]}
     if [[ $ch == [[:alnum:]/._~-] ]]; then
       url+=$ch
     else
-      url+=$(printf '%%%02X' "'$ch")
+      # $(...) を使うとバイトごとに fork するので、printf -v で変数に書く
+      printf -v hex '%%%02X' "'$ch"
+      url+=$hex
     fi
   done
   printf '\e]7;file://%s%s\e\\' "$HOST" "$url"
