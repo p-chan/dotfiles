@@ -1,6 +1,8 @@
 # Homebrew では、公式でない tap を明示的に信頼する必要がある（tap trust）
-# tap 全体ではなく、実際に使う cask だけを信頼する
+# tap 全体ではなく、実際に使う cask や formula だけを信頼する
 tap "p-chan/tap", trusted: { cask: ["claudemelt", "codexmelt"] }
+tap "rawnly/amber", "https://github.com/rawnly/amber", trusted: { formula: ["amber-rex"] }
+brew "rawnly/amber/amber-rex"
 cask "1password"
 cask "claudemelt"
 cask "cleanshot"
