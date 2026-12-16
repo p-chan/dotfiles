@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "plugins": {
+    "p-chan/rex-ghq": {
+      "commit": "219e1dc0eed9b9af93d6a7d5a81532417852dae6"
+    }
+  }
+}
