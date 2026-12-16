@@ -57,10 +57,11 @@ requires_tools = true
 
 # タブを作業ディレクトリに応じた Rex のセッションへ振り分ける
 # rex はアプリの中にあり PATH に入っていないので、絶対パスで呼ぶ
-# Rex のサーバーが起動していないときに起動させないよう、--autostart=false を付ける（停止中は launchd が再起動を繰り返す）
+# rex は Rex を一度起動するまで置かれない。プログラムがないと launchctl kickstart が返らず mise bootstrap が止まるので、sh を介し、rex がなければすぐ終える
+# Rex のサーバーが起動していないときに起動させないよう、--autostart=false を付ける（rex がないときやサーバーの停止中は、launchd が再起動を繰り返す）
 [bootstrap.services.rex-organize-sessions]
 scope = "user"
-command = '"~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" --autostart=false do .config/rex/organize-sessions.lua --all'
+command = """/bin/sh -c 'rex="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"; [ -x "$rex" ] || exit 0; exec "$rex" --autostart=false do .config/rex/organize-sessions.lua --all'"""
 working_directory = "~"
 restart = "always"
 
