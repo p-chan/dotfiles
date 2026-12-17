@@ -236,3 +236,7 @@ Arc を終了してから `brew uninstall --cask arc` を実行する。その�
 ### 2026-12-18 mosh を削除
 
 `brew uninstall mosh` を実行する。
+
+### 2026-12-18 killport を削除
+
+`mise prune github:jkfran/killport` を実行する。
