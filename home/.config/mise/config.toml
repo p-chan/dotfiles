@@ -90,7 +90,6 @@ fi
 
 [bootstrap.packages]
 "brew:git" = "latest"
-"brew:mosh" = "latest"
 "brew:tailscale" = "latest"
 "brew:vim" = "latest"
 "brew:zsh" = "latest"

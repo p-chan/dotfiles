@@ -232,3 +232,7 @@ Arc を終了してから `brew uninstall --cask arc` を実行する。その�
 対象: `desktop`
 
 `mise bootstrap macos defaults apply` を実行して Rex の Remote Control をオンにし、Rex.app を起動していれば再起動してから、`mise bootstrap services apply` を実行する。ほかの defaults もあわせて再度適用される。サービスは起動した時点で、すべてのタブを作業ディレクトリに応じたセッション（`<org>/<repo>`、`home`、`misc`）に移し、セッションの名前を変える。作業ディレクトリを OSC 7 で知らせる前に起動したシェルのタブは、前面のプロセスの作業ディレクトリで振り分ける。
+
+### 2026-12-18 mosh を削除
+
+`brew uninstall mosh` を実行する。
