@@ -1,2 +1,2 @@
-# Claude Code の並び順と Herdr hook path を正規化する
+# Claude Code の並び順を正規化する
 home/.claude/settings.json filter=pchan-dotfiles-claude-settings

@@ -27,12 +27,6 @@ DOTFILES_DIR="$PWD" bash scripts/install.sh
 そのため、以降は環境変数を設定しなくても `mise bootstrap` を実行できます。
 あとでチェックアウトの場所を変えるときは、ディレクトリを移動してから、新しいパスを `DOTFILES_DIR` に指定して `install.sh` を再実行します。
 
-## Herdr の Claude 連携
-
-`mise bootstrap` は、Claude Code 向けの Herdr 連携をインストールします。
-Herdr はフックに絶対パスを要求するので、Git のインデックスには移植可能な `$HOME` 形式で保持し、作業ツリーではローカルのパスに復元します。
-生成されたフックはローカルに残ります。
-
 ## プロファイル
 
 共通の設定は常に有効です。
@@ -91,7 +85,6 @@ GUI アプリの一覧です。
 | Docker Desktop      | Homebrew     | ✅               | —                                  | —                                                                    |
 | Fantastical         | Homebrew     | ✅               | —                                  | [docs/apps/fantastical.md](docs/apps/fantastical.md)                 |
 | Figma               | Homebrew     | ☐                | —                                  | [docs/apps/figma.md](docs/apps/figma.md)                             |
-| Ghostty             | Homebrew     | ☐                | `~/.config/ghostty`                | —                                                                    |
 | Google Chrome       | Homebrew     | ☐                | —                                  | [docs/apps/chrome.md](docs/apps/chrome.md)                           |
 | Google Japanese IME | Homebrew     | ☐                | —                                  | [docs/apps/google-japanese-ime.md](docs/apps/google-japanese-ime.md) |
 | Handy               | Homebrew     | ✅               | —                                  | [docs/apps/handy.md](docs/apps/handy.md)                             |

@@ -6,7 +6,7 @@
     "check": "prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test home/.claude/hooks/*.test.ts .github/scripts/check-pr-title.test.ts scripts/*.test.ts home/.agents/skills/*/scripts/*.test.ts home/.config/herdr/services/*/*.test.mjs"
+    "test": "node --test home/.claude/hooks/*.test.ts .github/scripts/check-pr-title.test.ts scripts/*.test.ts home/.agents/skills/*/scripts/*.test.ts"
   },
   "devDependencies": {
     "@tsconfig/node24": "24.0.5",
