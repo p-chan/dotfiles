@@ -6,11 +6,11 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const scriptPath = join(dirname(fileURLToPath(import.meta.url)), "../home/.ssh/bin/check-1password-agent");
+const scriptPath = join(dirname(fileURLToPath(import.meta.url)), "../home/.ssh/bin/hint-1password-agent");
 
 // ssh-add を指定した終了コードで終わるスタブに差し替えて実行する
-async function check(options: { installed: boolean; sshAddCode: number }) {
-  const home = await mkdtemp(join(tmpdir(), "check-1password-agent-"));
+async function runHint(options: { installed: boolean; sshAddCode: number }) {
+  const home = await mkdtemp(join(tmpdir(), "hint-1password-agent-"));
   try {
     const stubDir = join(home, "stub");
     await mkdir(stubDir);
@@ -34,20 +34,20 @@ async function check(options: { installed: boolean; sshAddCode: number }) {
   }
 }
 
-test("check-1password-agent", async (t) => {
+test("hint-1password-agent", async (t) => {
   await t.test("shows a hint when the agent is unreachable", async () => {
-    const result = await check({ installed: true, sshAddCode: 2 });
+    const result = await runHint({ installed: true, sshAddCode: 2 });
     assert.equal(result.code, 1);
     assert.match(result.stderr, /^hint: .*Is 1Password running\?\n$/);
   });
 
   for (const sshAddCode of [0, 1]) {
     await t.test(`stays silent when ssh-add exits with ${sshAddCode}`, async () => {
-      assert.deepEqual(await check({ installed: true, sshAddCode }), { code: 1, stderr: "" });
+      assert.deepEqual(await runHint({ installed: true, sshAddCode }), { code: 1, stderr: "" });
     });
   }
 
   await t.test("stays silent when 1Password is not installed", async () => {
-    assert.deepEqual(await check({ installed: false, sshAddCode: 2 }), { code: 1, stderr: "" });
+    assert.deepEqual(await runHint({ installed: false, sshAddCode: 2 }), { code: 1, stderr: "" });
   });
 });
