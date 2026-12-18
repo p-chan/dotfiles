@@ -2,7 +2,8 @@ export EDITOR="vim"
 export VISUAL="vim"
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
-typeset -U path fpath
+# reload 関数の中で読み込んでもローカル変数にならないように、-g を付ける
+typeset -gU path fpath
 
 # ~/.zshenv は <repo>/home 内のファイルへのシンボリックリンクで、mise の dotfiles の機能が dotfiles.root 設定をもとに管理している
 # このリンクを解決すれば、シェルを起動するたびにプロセスを fork しなくてもリポジトリの場所がわかる（:A は zsh だけでシンボリックリンクを解決する）
