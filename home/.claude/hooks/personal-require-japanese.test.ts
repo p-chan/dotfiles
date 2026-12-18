@@ -91,7 +91,7 @@ test("日本語の最終回答は通す", async () => {
 
 test("英語の識別子が混ざった日本語は通す", async () => {
   assert.equal(
-    await stopWith([user("やって")], "README の Herdr の Claude 連携の節に、Stop hook の設定方法を追記しました。"),
+    await stopWith([user("やって")], "README のインストールの節に、Stop hook の設定方法を追記しました。"),
     null,
   );
 });

@@ -60,7 +60,7 @@
       - Remember key approval: **until 1Password quits**
       - ✅ Display key names when authorizing connections
       - ☐ Generate SSH config file with bookmarked hosted
-      - Open SSH URLs with: **Ghostty**
+      - Open SSH URLs with: **Terminal**
   - Command-Line Interface (CLI)
     - ✅ Integrate with 1Password CLI
   - Watchtower

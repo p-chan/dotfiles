@@ -88,16 +88,9 @@ if command -v gh >/dev/null 2>&1; then
         icon="$ICON_OPEN"
       fi
 
-      # ターミナルに応じてリンクのスタイルを決める
-      if [[ "$TERM_PROGRAM" == "ghostty" || "$TERM_PROGRAM" == "herdr" ]]; then
-        link_style=$'\033[4m'  # 下線
-      else
-        link_style=""
-      fi
-
       # 状態の色を付けたアイコンのあとに、#NUM のハイパーリンクを続ける
       # OSC 8 のハイパーリンクの形式: \033]8;;URL\007text\033]8;;\007
-      link="${fg}${icon}${RESET} ${link_style}"$'\033]8;;'"${repo_url}/pull/${num}"$'\007'"#${num}"$'\033]8;;\007'"${RESET}"
+      link="${fg}${icon}${RESET} "$'\033]8;;'"${repo_url}/pull/${num}"$'\007'"#${num}"$'\033]8;;\007'"${RESET}"
       if [[ -n "$pr_links" ]]; then
         pr_links+=", ${link}"
       else

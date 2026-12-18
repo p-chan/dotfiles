@@ -3,13 +3,6 @@
 set -euo pipefail
 
 mode="${1:-}"
-hook_path="$HOME/.claude/hooks/herdr-agent-state.sh"
-single_quote="'"
-single_quote_escape="'\"'\"'"
-escaped_hook_path="${hook_path//$single_quote/$single_quote_escape}"
-local_command="bash '$escaped_hook_path' session"
-# shellcheck disable=SC2016
-portable_command='bash "$HOME/.claude/hooks/herdr-agent-state.sh" session'
 
 validate_json() {
   node -e '
@@ -34,54 +27,11 @@ validate_json() {
 
 case "$mode" in
   clean)
-    validate_json | jq -S --arg local_command "$local_command" --arg portable_command "$portable_command" '
-      def references_herdr_script:
-        gsub("[^A-Za-z0-9.-]"; "")
-        | ascii_downcase
-        | contains("herdr-agent-state.sh");
-
-      walk(
-        if type == "string" and . == $local_command then
-          $portable_command
-        elif type == "array" then
-          sort
-        else
-          .
-        end
-      )
-      | if any(
-          .. | strings;
-          references_herdr_script and . != $portable_command
-        ) then
-          error("unsupported Herdr Claude hook command")
-        else
-          .
-        end
-    '
+    # Claude Code が並び順を変えても意味のある差分だけが残るよう、キーと配列をソートする
+    validate_json | jq -S 'walk(if type == "array" then sort else . end)'
     ;;
   smudge)
-    validate_json | jq --arg local_command "$local_command" --arg portable_command "$portable_command" '
-      def references_herdr_script:
-        gsub("[^A-Za-z0-9.-]"; "")
-        | ascii_downcase
-        | contains("herdr-agent-state.sh");
-
-      walk(
-        if type == "string" and . == $portable_command then
-          $local_command
-        else
-          .
-        end
-      )
-      | if any(
-          .. | strings;
-          references_herdr_script and . != $local_command
-        ) then
-          error("unsupported Herdr Claude hook command")
-        else
-          .
-        end
-    '
+    validate_json
     ;;
   *)
     echo "Usage: claude-settings.sh <clean|smudge>" >&2

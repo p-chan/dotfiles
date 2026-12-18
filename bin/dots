@@ -35,9 +35,6 @@ dots_up() {
   echo "\nUpdating Claude Code..."
   claude update
 
-  echo "\nRefreshing the Herdr Claude integration..."
-  bash "$DOTFILES_DIR/scripts/install-herdr-claude-integration.sh"
-
   echo "\nDone!"
 }
 

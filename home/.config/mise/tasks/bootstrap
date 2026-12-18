@@ -57,5 +57,3 @@ if type gh >/dev/null 2>&1; then
 fi
 
 "$DOTFILES_DIR/bin/agent-skills" install
-
-bash "$DOTFILES_DIR/scripts/install-herdr-claude-integration.sh"

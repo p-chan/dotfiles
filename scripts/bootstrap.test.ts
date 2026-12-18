@@ -14,7 +14,6 @@ interface Fixture {
   enrollmentPath: string;
   namePath: string;
   sudoLogPath: string;
-  herdrLogPath: string;
   agentSkillsLogPath: string;
 }
 
@@ -25,7 +24,6 @@ async function createFixture(enrolled: boolean, currentName: string): Promise<Fi
   const enrollmentPath = join(root, "enrollment");
   const namePath = join(root, "name");
   const sudoLogPath = join(root, "sudo-log");
-  const herdrLogPath = join(root, "herdr-log");
   const agentSkillsLogPath = join(root, "agent-skills-log");
 
   await mkdir(binDir);
@@ -36,17 +34,9 @@ async function createFixture(enrolled: boolean, currentName: string): Promise<Fi
   await writeFile(enrollmentPath, enrolled ? "Yes" : "No");
   await writeFile(namePath, currentName);
   await writeFile(sudoLogPath, "");
-  await writeFile(herdrLogPath, "");
   await writeFile(agentSkillsLogPath, "");
 
   // 名前の変更以降の手順も実行され続ける必要があるので、実行されたことを記録する
-  await writeExecutable(
-    join(dotfilesDir, "scripts/install-herdr-claude-integration.sh"),
-    `#!/bin/bash
-printf 'installed\\n' >> "$HERDR_LOG"
-`,
-  );
-
   await writeExecutable(
     join(dotfilesDir, "bin/agent-skills"),
     `#!/bin/bash
@@ -88,7 +78,7 @@ printf '%s\\n' "$*" >> "$SUDO_LOG"
   await writeExecutable(join(binDir, "claude"), "#!/bin/bash\n");
   await writeExecutable(join(binDir, "gh"), "#!/bin/bash\n");
 
-  return { root, dotfilesDir, enrollmentPath, namePath, sudoLogPath, herdrLogPath, agentSkillsLogPath };
+  return { root, dotfilesDir, enrollmentPath, namePath, sudoLogPath, agentSkillsLogPath };
 }
 
 async function writeExecutable(path: string, content: string): Promise<void> {
@@ -105,7 +95,6 @@ function runTask(fixture: Fixture): { code: number; stdout: string; stderr: stri
       ENROLLMENT_STATE: fixture.enrollmentPath,
       NAME_STATE: fixture.namePath,
       SUDO_LOG: fixture.sudoLogPath,
-      HERDR_LOG: fixture.herdrLogPath,
       AGENT_SKILLS_LOG: fixture.agentSkillsLogPath,
     },
     encoding: "utf8",
@@ -123,7 +112,6 @@ test("bootstrap", async (t) => {
       assert.match(result.stdout, /Skipping the machine rename/);
       assert.equal(await readFile(fixture.sudoLogPath, "utf8"), "");
       assert.equal(await readFile(fixture.agentSkillsLogPath, "utf8"), "install\n");
-      assert.equal(await readFile(fixture.herdrLogPath, "utf8"), "installed\n");
     } finally {
       await rm(fixture.root, { recursive: true });
     }

@@ -48,13 +48,6 @@ appIcon = "original-auto"
 pre-packages = 'if command -v brew >/dev/null 2>&1; then brew bundle --file="$(mise settings get dotfiles.root)/.config/homebrew/profiles/Brewfile.desktop"; fi'
 final = 'mise run -C "$HOME" bootstrap-desktop'
 
-[bootstrap.services.herdr-sync-pane-labels]
-scope = "user"
-command = "~/.local/bin/mise exec -- node .config/herdr/services/sync-pane-labels/daemon.mjs"
-working_directory = "~"
-restart = "always"
-requires_tools = true
-
 # タブを作業ディレクトリに応じた Rex のセッションへ振り分ける
 # rex はアプリの中にあり PATH に入っていないので、絶対パスで呼ぶ
 # rex は Rex を一度起動するまで置かれない。プログラムがないと launchctl kickstart が返らず mise bootstrap が止まるので、sh を介し、rex がなければすぐ終える
@@ -68,7 +61,6 @@ restart = "always"
 [dotfiles]
 "~/.config/claudemelt" = {}
 "~/.config/codexmelt" = {}
-"~/.config/ghostty" = {}
 "~/.config/karabiner" = {}
 "~/.config/mxm" = {}
 "~/.config/rex" = {}

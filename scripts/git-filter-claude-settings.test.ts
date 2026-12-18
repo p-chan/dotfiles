@@ -18,13 +18,6 @@ import { fileURLToPath } from "node:url";
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const scriptPath = join(repositoryRoot, "home/.config/git/filters/claude-settings.sh");
 const gitConfigPath = join(repositoryRoot, "home/.config/git/config");
-const portableCommand = 'bash "$HOME/.claude/hooks/herdr-agent-state.sh" session';
-
-function localCommand(home: string): string {
-  const path = `${home}/.claude/hooks/herdr-agent-state.sh`.replaceAll("'", `'"'"'`);
-  return `bash '${path}' session`;
-}
-
 function invoke(mode: "clean" | "smudge", input: string | Uint8Array, home = "/Users/example") {
   return spawnSync("bash", [scriptPath, mode], {
     encoding: "utf8",
@@ -41,75 +34,20 @@ function run(mode: "clean" | "smudge", input: object, home = "/Users/example"): 
   return JSON.parse(result.stdout);
 }
 
-test("normalizes and restores the Herdr Claude hook path", () => {
-  const absoluteCommand = localCommand("/Users/example");
-  const settings = {
-    hooks: {
-      SessionStart: [
-        {
-          matcher: "*",
-          hooks: [
-            { type: "command", command: absoluteCommand, timeout: 10 },
-            { type: "command", command: "echo keep-me" },
-          ],
-        },
-      ],
-    },
-  };
-
-  const cleaned = run("clean", settings);
-  assert.equal(cleaned.hooks.SessionStart[0].hooks[0].command, portableCommand);
-  assert.equal(cleaned.hooks.SessionStart[0].hooks[1].command, "echo keep-me");
-
-  const smudged = run("smudge", cleaned);
-  assert.equal(smudged.hooks.SessionStart[0].hooks[0].command, absoluteCommand);
-  assert.equal(smudged.hooks.SessionStart[0].hooks[1].command, "echo keep-me");
-});
-
-test("retains the existing JSON sort normalization", () => {
+test("sorts keys and arrays", () => {
   const cleaned = run("clean", { z: true, values: ["z", "a"], a: true });
 
   assert.deepEqual(Object.keys(cleaned), ["a", "values", "z"]);
   assert.deepEqual(cleaned.values, ["a", "z"]);
 });
 
-test("quotes apostrophes in the local hook path", () => {
-  const home = "/Users/O'Neil";
-  const smudged = run("smudge", { command: portableCommand }, home);
-
-  assert.equal(smudged.command, localCommand(home));
-  assert.equal(run("clean", smudged, home).command, portableCommand);
-});
-
 test("is idempotent across repeated clean and smudge operations", () => {
-  const portable = { command: portableCommand, values: ["z", "a"] };
-  const cleaned = run("clean", portable);
+  const cleaned = run("clean", { z: true, values: ["z", "a"], a: true });
   const smudged = run("smudge", cleaned);
 
   assert.deepEqual(run("clean", cleaned), cleaned);
   assert.deepEqual(run("smudge", smudged), smudged);
   assert.deepEqual(run("clean", smudged), cleaned);
-});
-
-test("rejects unsupported Herdr hook commands", () => {
-  const unsupportedCommands = [
-    "bash '/Users/other/.claude/hooks/herdr-agent-state.sh' session",
-    "bash '/Users/other/.claude/./hooks/herdr-agent-state.sh' session",
-    "bash '/Users/other/.claude/hooks//herdr-agent-state.sh' session",
-    "bash ./herdr-agent-state.sh session",
-    'bash /Users/other/.claude/hooks/herdr-agent-"state".sh session',
-    "bash /Users/other/.claude/hooks/herdr-agent-state.s\\h session",
-    "bash /Users/other/.claude/hooks/herdr-agent-\\" + "\n" + "state.sh session",
-    "bash /Users/other/.claude/hooks/herdr-agent-$'state'.sh session",
-  ];
-
-  for (const command of unsupportedCommands) {
-    for (const mode of ["clean", "smudge"] as const) {
-      const unsupported = invoke(mode, JSON.stringify({ command }));
-      assert.notEqual(unsupported.status, 0, `${mode}: ${command}`);
-      assert.match(unsupported.stderr, /unsupported Herdr Claude hook command/);
-    }
-  }
 });
 
 test("accepts exactly one top-level JSON object", () => {
@@ -148,14 +86,16 @@ test("accepts exactly one top-level JSON object", () => {
 test("preserves valid JSON numbers without JavaScript rounding", () => {
   const input = '{"integer":9007199254740993,"exponent":1e400,"negativeZero":-0}';
 
-  for (const mode of ["clean", "smudge"] as const) {
-    const result = invoke(mode, input);
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /9007199254740993/);
-    assert.match(result.stdout, /1E\+400/);
-    assert.match(result.stdout, /-0/);
-    assert.doesNotMatch(result.stdout, /null/);
-  }
+  const cleaned = invoke("clean", input);
+  assert.equal(cleaned.status, 0, cleaned.stderr);
+  assert.match(cleaned.stdout, /9007199254740993/);
+  assert.match(cleaned.stdout, /1E\+400/);
+  assert.match(cleaned.stdout, /-0/);
+  assert.doesNotMatch(cleaned.stdout, /null/);
+
+  const smudged = invoke("smudge", input);
+  assert.equal(smudged.status, 0, smudged.stderr);
+  assert.equal(smudged.stdout, input);
 });
 
 test("uses the trusted global filter and fails closed", () => {
@@ -185,7 +125,7 @@ test("uses the trusted global filter and fails closed", () => {
 
     assert.equal(spawnSync("git", ["init", "--quiet", repository], { env: environment }).status, 0);
     writeFileSync(join(repository, ".gitattributes"), "settings.json filter=pchan-dotfiles-claude-settings\n");
-    writeFileSync(join(repository, "settings.json"), JSON.stringify({ values: ["z", "a"], command: portableCommand }));
+    writeFileSync(join(repository, "settings.json"), JSON.stringify({ values: ["z", "a"] }));
 
     const added = spawnSync("git", ["-C", repository, "add", ".gitattributes", "settings.json"], {
       encoding: "utf8",
@@ -237,26 +177,13 @@ test("uses the trusted global filter and fails closed", () => {
     });
     assert.notEqual(invalidUtf8Rejected.status, 0);
 
-    writeFileSync(
-      join(repository, "settings.json"),
-      JSON.stringify({ command: "bash '/Users/other/.claude/./hooks/herdr-agent-state.sh' session" }),
-    );
-    const rejected = spawnSync("git", ["-C", repository, "add", "settings.json"], {
-      encoding: "utf8",
-      env: environment,
-    });
-    assert.notEqual(rejected.status, 0);
-
     const indexedAfterFailure = spawnSync("git", ["-C", repository, "show", ":settings.json"], {
       encoding: "utf8",
       env: environment,
     }).stdout;
     assert.equal(indexedAfterFailure, indexedBeforeFailure);
 
-    const unsupportedBlobs = [
-      invalidUtf8,
-      Buffer.from(JSON.stringify({ command: 'bash /Users/other/.claude/hooks/herdr-agent-"state".sh session' })),
-    ];
+    const unsupportedBlobs = [invalidUtf8, Buffer.from('{"value":NaN}')];
     for (const unsupportedBlob of unsupportedBlobs) {
       const blob = spawnSync("git", ["-C", repository, "hash-object", "-w", "--stdin"], {
         env: environment,

@@ -240,3 +240,17 @@ Arc を終了してから `brew uninstall --cask arc` を実行する。その�
 ### 2026-12-18 killport を削除
 
 `mise prune github:jkfran/killport` を実行する。
+
+### 2026-12-18 Ghostty と Herdr を削除
+
+Herdr のセッションをすべて終了してから、次の手順を順に実行する。git pull で Herdr は mise の設定から消えているので、`herdr` は `mise exec` を介して呼ぶ。
+
+1. `desktop` のマシンでは、`mise bootstrap services remove herdr-sync-pane-labels` を実行する。Herdr を先に消すと、サービスが失敗と再起動を繰り返す
+2. `mise exec github:ogulcancelik/herdr -- herdr integration status` を実行し、`not installed` 以外のエージェントごとに `mise exec github:ogulcancelik/herdr -- herdr integration uninstall <エージェント>`（`claude`、`codex`、`copilot`、`opencode` など）を実行する。git pull で `~/.claude/settings.json` のフックは消えているので、`claude` では `~/.claude/hooks/herdr-agent-state.sh` だけが消える
+3. `mise uninstall --all github:ogulcancelik/herdr` を実行する
+4. `rm -rf ~/.config/herdr` を実行する。設定のリンクとログが消える
+
+`desktop` のマシンでは、続けて次の手順を実行する。
+
+1. Ghostty を終了してから `brew uninstall --cask ghostty` を実行し、`rm ~/.config/ghostty` で残ったリンクを消す
+2. 1Password の設定で **Developer > Open SSH URLs with** が Ghostty になっていれば、Terminal に変える
