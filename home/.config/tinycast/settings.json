@@ -135,7 +135,7 @@
     "commands": {}
   },
   "windowManagement": {
-    "enabled": false,
+    "enabled": true,
     "showInLauncher": true,
     "gap": 0,
     "cycle": "off",
