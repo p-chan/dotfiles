@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "standard",
     "compactMode": true,
     "compactBarCommands": [
@@ -80,6 +81,8 @@
     "webSearch": false,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "",
     "systemPromptEnabled": true,
     "retentionDays": "forever",
@@ -109,6 +112,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": false,
