@@ -87,6 +87,10 @@
           {
             "command": "~/.claude/hooks/personal-require-japanese.ts",
             "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/personal-require-verification.ts",
+            "type": "command"
           }
         ]
       }
