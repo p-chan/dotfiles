@@ -89,8 +89,9 @@
             "type": "command"
           },
           {
-            "command": "~/.claude/hooks/personal-require-verification.ts",
-            "type": "command"
+            "prompt": "Claude Code の Stop フックの入力を渡します。last_assistant_message（Claude の最終回答）を検査してください。\n\nstop_hook_active が true なら、内容にかかわらず ok を true にします。\n\n回答の中に、Claude が確かめないまま残している事項（未確認と書いたもの、推測、記憶頼りの説明など）があり、それがファイルの読み取り、検索、Web 検索、隔離した環境での実行など、ユーザーの環境や外部のサービスに影響を与えずに Claude 自身で確かめられそうなら、ok を false にします。\n\n次の場合は ok を true にします。\n- 確かめた結果の報告だけで、確かめていない事項が残っていない\n- 確かめるには、ユーザーの判断や操作、完了待ち、影響を与える操作が必要\n\nok を false にするときの reason は、Claude への指示として日本語で書きます。確かめるべき事項を具体的に挙げ、「ユーザーに頼まれるのを待たずに今確かめ、変わったことだけを報告してください。確かめられなければ理由を一言で伝え、未確認であることを隠さないでください」と続けます。\n\n入力:\n$ARGUMENTS",
+            "timeout": 30,
+            "type": "prompt"
           }
         ]
       }
