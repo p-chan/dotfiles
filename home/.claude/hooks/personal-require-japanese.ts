@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Claude Code の応答が英語主体になっていたら、日本語で書き直させる hook。
-// Stop で、最終回答、ツール呼び出しの間の途中報告、画面に出る thinking を検査する。
+// Stop で、最終回答とツール呼び出しの間の途中報告を検査する。
+// thinking は検査しない。thinking の書き直しを求めると、推論の中身を出し直させる依頼になり、
+// Claude Code のセーフガードに応答を止められるため。
 // `--check <transcript.jsonl>` を付けると、過去の記録のうち英語と判定した箇所を表示する。
 
 import { readFileSync } from "node:fs";
@@ -15,7 +17,7 @@ const MIN_LATIN = 16;
 // （英語の部品名を並べた一覧など）、日本語が少し混ざった英語の本文は最小 12 倍だったので、その間のきりのいい値にする
 const LATIN_TO_JAPANESE_RATIO = 8;
 // 1 行の途中報告は、英字がこの数以上の長い段落だけを見る。過去の記録では、ツールを呼ぶ前の
-// 1 行の前置き（189 件）は最大 138 文字、画面に出た thinking の段落は 164 文字と 236 文字だった
+// 1 行の前置き（189 件）は最大 138 文字だった
 const MIN_LATIN_LONG_PARAGRAPH = 160;
 // 最終回答が transcript に書き込まれるのを待つ上限と間隔。計測では、hook の起動時点では毎回まだ書き込まれておらず、
 // 起動から 51〜71 ms 後に現れた
@@ -25,7 +27,7 @@ const TRANSCRIPT_POLL_MS = 20;
 const MAX_EXCERPTS = 4;
 const EXCERPT_LENGTH = 80;
 
-type Kind = "最終回答" | "途中報告" | "thinking";
+type Kind = "最終回答" | "途中報告";
 
 interface Finding {
   kind: Kind;
@@ -36,19 +38,16 @@ interface Entry {
   type?: string;
   isMeta?: boolean;
   isSidechain?: boolean;
-  thinkingDisplay?: string;
   message?: { content?: unknown };
 }
 
 interface Block {
   type?: string;
   text?: string;
-  thinking?: string;
 }
 
 interface Turn {
   intermediates: string[];
-  thinkings: string[];
   // 最後のツール呼び出しより後の本文。まだなければ null
   trailing: string | null;
   // 最後のブロックが本文のときの、その本文
@@ -116,7 +115,6 @@ export function parseEntries(content: string): Entry[] {
 
 function analyzeTurn(entries: Entry[], prompt: string): Turn {
   const intermediates: string[] = [];
-  const thinkings: string[] = [];
   let segment: string[] = [];
   let lastText: string | null = null;
 
@@ -131,8 +129,6 @@ function analyzeTurn(entries: Entry[], prompt: string): Turn {
       if (block.type === "text" && typeof block.text === "string" && block.text.trim() !== "") {
         segment.push(block.text);
         lastText = block.text;
-      } else if (block.type === "thinking") {
-        if (entry.thinkingDisplay === "updates" && block.thinking?.trim()) thinkings.push(block.thinking);
       } else if (block.type === "tool_use") {
         closeSegment();
         lastText = null;
@@ -142,7 +138,6 @@ function analyzeTurn(entries: Entry[], prompt: string): Turn {
 
   return {
     intermediates,
-    thinkings,
     trailing: segment.length > 0 ? segment.join("\n\n") : null,
     lastText,
     prompt,
@@ -180,7 +175,6 @@ function findEnglish(turn: Turn, final: string | null): Finding[] {
 
   if (finalText !== null && isEnglish(finalText)) findings.push({ kind: "最終回答", text: finalText });
   for (const text of reports) if (isEnglishReport(text)) findings.push({ kind: "途中報告", text });
-  for (const text of turn.thinkings) if (isEnglishReport(text)) findings.push({ kind: "thinking", text });
   return findings;
 }
 
