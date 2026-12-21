@@ -167,18 +167,24 @@ test("ツール結果とメタ情報はユーザー入力として扱わない",
   assert.equal(output?.decision, "block");
 });
 
-test("thinkingDisplay が updates の thinking を見る", async () => {
-  const output = await stopWith(
-    [user("やって"), thinking(ENGLISH_REPORT, { thinkingDisplay: "updates" }), toolUse("t1"), toolResult("t1")],
-    JAPANESE,
-  );
-  assert.equal(output?.decision, "block");
-  assert.match(output?.reason ?? "", /thinking: I checked/);
-});
+for (const [name, extra] of [
+  ["thinkingDisplay が updates", { thinkingDisplay: "updates" }],
+  ["thinkingDisplay の指定がない", {}],
+] as const) {
+  test(`${name}の thinking に英語があっても差し戻さない`, async () => {
+    const output = await stopWith(
+      [user("やって"), thinking(ENGLISH_REPORT, extra), toolUse("t1"), toolResult("t1")],
+      JAPANESE,
+    );
+    assert.equal(output, null);
+  });
+}
 
-test("thinkingDisplay が updates でない thinking は見ない", async () => {
-  const output = await stopWith([user("やって"), thinking(ENGLISH_REPORT), toolUse("t1"), toolResult("t1")], JAPANESE);
-  assert.equal(output, null);
+test("thinking に英語があっても、英語の最終回答は差し戻し、thinking は挙げない", async () => {
+  const output = await stopWith([user("やって"), thinking(ENGLISH_REPORT, { thinkingDisplay: "updates" })], ENGLISH);
+  assert.equal(output?.decision, "block");
+  assert.match(output?.reason ?? "", /最終回答: I updated/);
+  assert.doesNotMatch(output?.reason ?? "", /thinking|I checked/);
 });
 
 test("最終回答が遅れて書き込まれても、追記を待って途中報告を見る", async () => {
