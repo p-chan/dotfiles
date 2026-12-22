@@ -254,3 +254,9 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 
 1. Ghostty を終了してから `brew uninstall --cask ghostty` を実行し、`rm ~/.config/ghostty` で残ったリンクを消す
 2. 1Password の設定で **Developer > Open SSH URLs with** が Ghostty になっていれば、Terminal に変える
+
+### 2026-12-22 Claude Code から Cra を操作できるようにする
+
+対象: `desktop`
+
+`docs/apps/cra.md` の「Claude Code との接続」の手順を実行する。`~/.claude.json` に Cra の MCP サーバーが登録される。
