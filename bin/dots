@@ -8,7 +8,22 @@ dots_up() {
     return 1
   fi
 
-  echo "Updating Command Line Tools..."
+  # 古い情報で Rex の更新の有無を判定しないよう、最初に Homebrew の情報を更新します
+  echo "Updating Homebrew metadata..."
+  brew update
+
+  # Rex を更新すると、Homebrew が Rex のサーバーを止めます
+  # Rex の中で実行していると dots up ごと途中で終わるので、何も更新しないうちに中断します
+  if [[ "${TERM_PROGRAM:-}" == "rex" ]]; then
+    local outdated_casks
+    outdated_casks=$(brew outdated --cask --quiet)
+    if grep -qx "rex-app" <<< "${outdated_casks}"; then
+      echo "\nError: Rex のアップデートがあります。Rex の中で更新するとセッションがすべて終了するので、Terminal.app で dots up を実行してください" >&2
+      return 1
+    fi
+  fi
+
+  echo "\nUpdating Command Line Tools..."
   local clt_label
   clt_label=$(softwareupdate -l 2>&1 | grep "Label: Command Line Tools" | sed 's/.*Label: //' | head -1 || true)
   if [[ -n "${clt_label}" ]]; then
@@ -17,8 +32,7 @@ dots_up() {
     echo "Command Line Tools is up to date."
   fi
 
-  echo "\nUpdating Homebrew..."
-  brew update
+  echo "\nUpdating Homebrew packages..."
   brew upgrade --yes
 
   echo "\nUpdating mise..."
