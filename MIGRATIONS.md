@@ -260,3 +260,7 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 対象: `desktop`
 
 `docs/apps/cra.md` の「Claude Code との接続」の手順を実行する。`~/.claude.json` に Cra の MCP サーバーが登録される。
+
+### 2026-12-26 dependabot と setup-dependabot スキルを追加
+
+`agent-skills install dependabot setup-dependabot` を実行する。
