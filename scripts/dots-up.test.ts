@@ -75,6 +75,7 @@ test("Terminal.app では Rex のアップデートがあっても更新する",
 
 test("Rex の中でアップデートの有無を確認できないときは、更新せずに終了する", async () => {
   const result = await runDotsUp("rex", [], 1);
-  assert.notEqual(result.status, 0);
+  assert.equal(result.status, 1);
+  assert.ok(result.commands.includes("brew outdated --cask --quiet"));
   assert.ok(!result.commands.includes("brew upgrade --yes"));
 });
