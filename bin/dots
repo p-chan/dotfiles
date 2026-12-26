@@ -2,6 +2,59 @@
 
 set -euo pipefail
 
+# 音声を入力または出力しているプロセスの Bundle ID を 1 行ずつ出力します
+# マイクの音声は読まず、CoreAudio が持つ使用状況だけを見るので、マイクの権限は要りません
+_audio_bundle_ids() {
+  swift -e '
+    import CoreAudio
+    import Foundation
+
+    let system = AudioObjectID(kAudioObjectSystemObject)
+
+    func address(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
+      AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+    }
+
+    func isRunning(_ process: AudioObjectID, _ selector: AudioObjectPropertySelector) -> Bool {
+      var addr = address(selector), value: UInt32 = 0, size = UInt32(MemoryLayout<UInt32>.size)
+      return AudioObjectGetPropertyData(process, &addr, 0, nil, &size, &value) == noErr && value != 0
+    }
+
+    func bundleID(_ process: AudioObjectID) -> String? {
+      var addr = address(kAudioProcessPropertyBundleID), value: Unmanaged<CFString>?
+      var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+      guard AudioObjectGetPropertyData(process, &addr, 0, nil, &size, &value) == noErr else { return nil }
+      return value?.takeRetainedValue() as String?
+    }
+
+    var addr = address(kAudioHardwarePropertyProcessObjectList), size: UInt32 = 0
+    guard AudioObjectGetPropertyDataSize(system, &addr, 0, nil, &size) == noErr else { exit(1) }
+    var processes = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
+    guard AudioObjectGetPropertyData(system, &addr, 0, nil, &size, &processes) == noErr else { exit(1) }
+
+    for process in processes.prefix(Int(size) / MemoryLayout<AudioObjectID>.size)
+    where isRunning(process, kAudioProcessPropertyIsRunningInput) || isRunning(process, kAudioProcessPropertyIsRunningOutput) {
+      if let id = bundleID(process) { print(id) }
+    }
+  '
+}
+
+# Cra を更新してよければ成功します
+# Cra が音声を使っているときは、動画の再生中やオンライン会議中の可能性が高いので確認します
+_confirm_cra_update() {
+  local bundle_ids answer=""
+  if bundle_ids=$(_audio_bundle_ids); then
+    # 音声は dk.kildahl.cra.helper などのヘルパーが扱います
+    grep -qE '^dk\.kildahl\.cra(\.|$)' <<< "${bundle_ids}" || return 0
+    echo "\nCra のアップデートがありますが、Cra が音声を使用中です"
+  else
+    echo "\nCra のアップデートがありますが、Cra が音声を使用中かどうかを確認できませんでした"
+  fi
+  echo -n "Cra を更新しますか？ [y/N] "
+  read -r answer || true
+  [[ "${answer}" == [yY] || "${answer:l}" == "yes" ]]
+}
+
 dots_up() {
   if [[ -z "${DOTFILES_DIR:-}" ]]; then
     echo "DOTFILES_DIR is not defined"
@@ -12,11 +65,12 @@ dots_up() {
   echo "Updating Homebrew metadata..."
   brew update
 
+  local outdated_casks
+  outdated_casks=$(brew outdated --cask --quiet)
+
   # Rex を更新すると、Homebrew が Rex のサーバーを止めます
   # Rex の中で実行していると dots up ごと途中で終わるので、何も更新しないうちに中断します
   if [[ "${TERM_PROGRAM:-}" == "rex" ]]; then
-    local outdated_casks
-    outdated_casks=$(brew outdated --cask --quiet)
     if grep -qx "rex-app" <<< "${outdated_casks}"; then
       echo "\nError: Rex のアップデートがあります。Rex の中で更新するとセッションがすべて終了するので、Terminal.app で dots up を実行してください" >&2
       return 1
@@ -33,7 +87,19 @@ dots_up() {
   fi
 
   echo "\nUpdating Homebrew packages..."
-  brew upgrade --yes
+  if grep -qx "cra" <<< "${outdated_casks}" && ! _confirm_cra_update; then
+    echo "Cra を除いて更新します"
+    # このあとの mise bootstrap が呼ぶ brew bundle でも、Cra を更新しないようにします
+    export HOMEBREW_BUNDLE_CASK_SKIP="${HOMEBREW_BUNDLE_CASK_SKIP:+${HOMEBREW_BUNDLE_CASK_SKIP} }cra"
+    # brew upgrade には除外の指定がないので、Cra 以外の cask を名前で渡します
+    local other_casks=(${${(f)outdated_casks}:#cra})
+    brew upgrade --yes --formula
+    if (( ${#other_casks} )); then
+      brew upgrade --yes --cask "${other_casks[@]}"
+    fi
+  else
+    brew upgrade --yes
+  fi
 
   echo "\nUpdating mise..."
   mise self-update --yes
