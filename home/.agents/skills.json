@@ -16,6 +16,11 @@
       "path": "skills/copilot-review",
       "commit": "8af0f034bd13679250a494383f9d543c773758e8"
     },
+    "dependabot": {
+      "source": "https://github.com/p-chan/skills.git",
+      "path": "skills/dependabot",
+      "commit": "8574687fb05094e7f44996149a45b7a064fbc9f3"
+    },
     "dependencies": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/dependencies",
@@ -60,6 +65,11 @@
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/playwright-cli-screenshot",
       "commit": "c42ac0daeceb0957be72912a0cad9a057243fd31"
+    },
+    "setup-dependabot": {
+      "source": "https://github.com/p-chan/skills.git",
+      "path": "skills/setup-dependabot",
+      "commit": "8574687fb05094e7f44996149a45b7a064fbc9f3"
     },
     "setup-issue-templates": {
       "source": "https://github.com/p-chan/skills.git",
