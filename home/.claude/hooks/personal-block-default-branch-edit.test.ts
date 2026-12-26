@@ -65,6 +65,12 @@ test("リポジトリの外からのシンボリックリンクは実体で判�
   const link = join(createDir(t), "link.txt");
   symlinkSync(join(repo, "a.txt"), link);
   assert.equal(isDenied(link), true);
+
+  const linkedDir = join(createDir(t), "linked");
+  mkdirSync(join(repo, "sub"));
+  symlinkSync(join(repo, "sub"), linkedDir);
+  assert.equal(isDenied(join(linkedDir, "new/dir/b.txt")), true);
+  assert.equal(isDenied(join(linkedDir, "new/dir/ignored.txt")), false);
 });
 
 test("origin/HEAD があるときは、それをデフォルトブランチとして扱う", (t) => {
@@ -86,7 +92,7 @@ test("作業ブランチと linked worktree での編集を許可する", (t) =>
   assert.equal(isDenied(join(repo, "a.txt")), false);
 });
 
-test("Git の管理対象外のファイルとリポジトリの外のファイルを許可する", (t) => {
+test("gitignore されたファイルとリポジトリの外のファイルを許可する", (t) => {
   const repo = createRepo(t);
   assert.equal(isDenied(join(repo, "ignored.txt")), false);
   assert.equal(isDenied(join(repo, ".git/info/exclude")), false);

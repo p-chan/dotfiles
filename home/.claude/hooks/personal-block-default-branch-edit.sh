@@ -15,6 +15,7 @@ while [[ ! -d $dir ]]; do
   dir=$(dirname "$dir")
 done
 cd -P "$dir" 2>/dev/null || exit 0
+file=$PWD${file#"$dir"}
 
 # リポジトリの外と .git の中は対象にしない
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
@@ -35,7 +36,7 @@ else
   [[ $branch == main || $branch == master ]] || exit 0
 fi
 
-# マシン固有の設定など、Git の管理対象外のファイルは worktree で編集しても意味がない
+# マシン固有の設定など、gitignore されたファイルは worktree で編集しても意味がない
 ! git check-ignore --quiet -- "$file" || exit 0
 
 jq -n --arg branch "$branch" --arg root "$root" '{
