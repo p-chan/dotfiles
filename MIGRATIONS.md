@@ -264,3 +264,7 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 ### 2026-12-26 dependabot と setup-dependabot スキルを追加
 
 `agent-skills install dependabot setup-dependabot` を実行する。
+
+### 2026-12-26 dependabot と setup-dependabot スキルを更新
+
+`agent-skills install dependabot setup-dependabot` を実行する。

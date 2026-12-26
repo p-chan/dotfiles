@@ -19,7 +19,7 @@
     "dependabot": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/dependabot",
-      "commit": "8574687fb05094e7f44996149a45b7a064fbc9f3"
+      "commit": "6e9c83d94578469fe7db61db4a30a14deb37d19e"
     },
     "dependencies": {
       "source": "https://github.com/p-chan/skills.git",
@@ -69,7 +69,7 @@
     "setup-dependabot": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/setup-dependabot",
-      "commit": "8574687fb05094e7f44996149a45b7a064fbc9f3"
+      "commit": "6e9c83d94578469fe7db61db4a30a14deb37d19e"
     },
     "setup-issue-templates": {
       "source": "https://github.com/p-chan/skills.git",
