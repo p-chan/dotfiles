@@ -38,6 +38,15 @@
       {
         "hooks": [
           {
+            "command": "~/.claude/hooks/personal-block-default-branch-edit.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit"
+      },
+      {
+        "hooks": [
+          {
             "command": "~/.claude/hooks/personal-block-env.sh",
             "type": "command"
           }
