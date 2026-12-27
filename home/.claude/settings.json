@@ -98,6 +98,12 @@
       {
         "hooks": [
           {
+            "asyncRewake": true,
+            "command": "~/.claude/hooks/personal-require-verification.sh",
+            "timeout": 30,
+            "type": "command"
+          },
+          {
             "command": "~/.claude/hooks/personal-require-japanese.ts",
             "type": "command"
           }
