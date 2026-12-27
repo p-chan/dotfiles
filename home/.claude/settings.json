@@ -60,6 +60,10 @@
             "type": "command"
           },
           {
+            "command": "~/.claude/hooks/personal-block-foreground-gh-polling.sh",
+            "type": "command"
+          },
+          {
             "command": "~/.claude/hooks/personal-block-git-add-all.sh",
             "type": "command"
           },
