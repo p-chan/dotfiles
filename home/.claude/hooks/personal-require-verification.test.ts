@@ -15,7 +15,7 @@ const NG = '{"ok": false, "reason": "設定を読んで確かめられます"}';
 async function runHook(
   input: unknown,
   { stdout = NG, status = 0 } = {},
-): Promise<{ output: { decision: string; reason: string } | null; judged: string | null }> {
+): Promise<{ feedback: string | null; judged: string | null }> {
   const dir = await mkdtemp(join(tmpdir(), "require-verification-"));
   try {
     const received = join(dir, "received");
@@ -29,9 +29,10 @@ async function runHook(
       input: typeof input === "string" ? input : JSON.stringify(input),
     });
     if (result.error) throw result.error;
-    assert.equal(result.status, 0);
+    assert.equal(result.stdout, "");
+    assert.equal(result.status, result.stderr === "" ? 0 : 2);
     return {
-      output: result.stdout === "" ? null : JSON.parse(result.stdout),
+      feedback: result.stderr === "" ? null : result.stderr,
       judged: existsSync(received) ? readFileSync(received, "utf8") : null,
     };
   } finally {
@@ -46,36 +47,37 @@ const stop = (message: string, active = false) => ({
 });
 
 test("確かめられる事項が残っていれば、判定の理由を添えて差し戻す", async () => {
-  const { output, judged } = await runHook(stop(UNVERIFIED));
-  assert.equal(output?.decision, "block");
-  assert.match(output?.reason ?? "", /^設定を読んで確かめられます\n\nユーザーに頼まれるのを待たずに/);
+  const { feedback, judged } = await runHook(stop(UNVERIFIED));
+  assert.match(feedback ?? "", /^設定を読んで確かめられます\n\nユーザーに頼まれるのを待たずに/);
   assert.equal(judged, `<answer>\n${UNVERIFIED}\n</answer>`);
 });
 
 test("コードブロックで囲まれた判定も読み取る", async () => {
-  const { output } = await runHook(stop(UNVERIFIED), { stdout: "```json\n" + NG + "\n```\n" });
-  assert.equal(output?.decision, "block");
+  const { feedback } = await runHook(stop(UNVERIFIED), { stdout: "```json\n" + NG + "\n```\n" });
+  assert.notEqual(feedback, null);
 });
 
 test("判定が ok なら通す", async () => {
-  const { output, judged } = await runHook(stop(UNVERIFIED), { stdout: '{"ok": true, "reason": ""}' });
-  assert.equal(output, null);
+  const { feedback, judged } = await runHook(stop(UNVERIFIED), { stdout: '{"ok": true, "reason": ""}' });
+  assert.equal(feedback, null);
   assert.notEqual(judged, null);
 });
 
-test("未確認をうかがわせる言葉がなければ、判定せずに通す", async () => {
-  assert.deepEqual(await runHook(stop("port は 4321 です。")), { output: null, judged: null });
+test("確かめていないと書いていなければ、判定せずに通す", async () => {
+  for (const message of ["port は 4321 です。", "設定を読んで確かめました。", "変更すれば直るはずです。"]) {
+    assert.deepEqual(await runHook(stop(message)), { feedback: null, judged: null });
+  }
 });
 
 test("差し戻したあとの回答は、判定せずに通す", async () => {
-  assert.deepEqual(await runHook(stop(UNVERIFIED, true)), { output: null, judged: null });
+  assert.deepEqual(await runHook(stop(UNVERIFIED, true)), { feedback: null, judged: null });
 });
 
 test("判定に失敗したら通す", async () => {
-  assert.equal((await runHook(stop(UNVERIFIED), { status: 1 })).output, null);
-  assert.equal((await runHook(stop(UNVERIFIED), { stdout: "判定できません" })).output, null);
+  assert.equal((await runHook(stop(UNVERIFIED), { status: 1 })).feedback, null);
+  assert.equal((await runHook(stop(UNVERIFIED), { stdout: "判定できません" })).feedback, null);
 });
 
 test("壊れた入力や空の入力でも正常終了する", async () => {
-  for (const input of ["", "{", "null", "{}"]) assert.equal((await runHook(input)).output, null);
+  for (const input of ["", "{", "null", "{}"]) assert.equal((await runHook(input)).feedback, null);
 });
