@@ -9,7 +9,7 @@
     "codex-review": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/codex-review",
-      "commit": "8af0f034bd13679250a494383f9d543c773758e8"
+      "commit": "94c1367750f617dcb960184d1a7b1e25c5bfd4cf"
     },
     "copilot-review": {
       "source": "https://github.com/p-chan/skills.git",
