@@ -85,7 +85,7 @@
       {
         "hooks": [
           {
-            "command": "~/.claude/hooks/personal-require-verification.ts",
+            "command": "~/.claude/hooks/personal-require-verification.sh",
             "timeout": 30,
             "type": "command"
           },

@@ -7,7 +7,7 @@ import { delimiter, dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const hookPath = join(dirname(fileURLToPath(import.meta.url)), "personal-require-verification.ts");
+const hookPath = join(dirname(fileURLToPath(import.meta.url)), "personal-require-verification.sh");
 const UNVERIFIED = "反映されるかは確かめていません。";
 const NG = '{"ok": false, "reason": "設定を読んで確かめられます"}';
 
