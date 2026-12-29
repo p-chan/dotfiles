@@ -1,7 +1,7 @@
 ---
 name: personal-github
 description: 個人の慣習とリポジトリの慣習に沿って GitHub を扱います。GitHub に関する作業をするときに必ず使用してください。
-compatibility: gh、jq、curl が必要です
+compatibility: gh、jq、curl、openssl が必要です
 ---
 
 # GitHub
@@ -13,6 +13,7 @@ compatibility: gh、jq、curl が必要です
 作業内容に応じて、該当するリファレンスをすべて読んでから、その内容に従います。
 
 - `use-gh` - GitHub のリソースを読み書きするとき
+- `use-github-app` - GitHub App として API を操作するとき、ワークフローで GitHub App のトークンを発行するとき
 - `create-pr` - PR を作成するとき
 - `merge-pr` - PR をマージするとき
 - `write-issue` - Issue を作成・編集するとき
