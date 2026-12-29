@@ -19,7 +19,7 @@
     "dependabot": {
       "source": "https://github.com/p-chan/skills.git",
       "path": "skills/dependabot",
-      "commit": "6e9c83d94578469fe7db61db4a30a14deb37d19e"
+      "commit": "cf8b73636729309c4d44e130492e4b58f4a0c0f2"
     },
     "dependencies": {
       "source": "https://github.com/p-chan/skills.git",
