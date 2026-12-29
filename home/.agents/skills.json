@@ -46,11 +46,6 @@
       "path": "skills/markdown",
       "commit": "c42ac0daeceb0957be72912a0cad9a057243fd31"
     },
-    "notion-cli": {
-      "source": "https://github.com/makenotion/skills.git",
-      "path": "skills/notion-cli",
-      "commit": "423af2bf546cd0354e5cc871017251945d9ad14f"
-    },
     "opensrc": {
       "source": "https://github.com/vercel-labs/opensrc.git",
       "path": "skills/opensrc",

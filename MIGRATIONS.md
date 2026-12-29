@@ -276,3 +276,7 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 ### 2026-12-29 npmrc を削除
 
 `mise prune npm:npmrc` を実行する。`~/.npmrc` は変わらない。
+
+### 2026-12-29 ntn と notion-cli スキルを削除
+
+`mise prune npm:ntn` と `rm -rf ~/.agents/skills/notion-cli` を実行する。
