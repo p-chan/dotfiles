@@ -20,7 +20,6 @@ bun = "latest"
 "npm:editorconfig-checker" = "latest"
 "npm:fixpack" = "latest"
 "npm:hunkdiff" = "latest"
-"npm:npmrc" = "latest"
 "npm:ntn" = "latest"
 "npm:opensrc" = "latest"
 "npm:pnpm" = { version = "latest", allow_builds = ["pnpm"] }
