@@ -4,7 +4,6 @@
 
 [core]
   editor = vim
-  pager = hunk pager
 
 [color]
   ui = auto
