@@ -19,7 +19,6 @@ bun = "latest"
 "npm:@playwright/cli" = "latest"
 "npm:editorconfig-checker" = "latest"
 "npm:fixpack" = "latest"
-"npm:hunkdiff" = "latest"
 "npm:opensrc" = "latest"
 "npm:pnpm" = { version = "latest", allow_builds = ["pnpm"] }
 "npm:yarn" = "latest"
@@ -113,7 +112,6 @@ requires_paths = ["/opt/homebrew/opt/tailscale/bin/tailscaled"]
 "~/.config/fixpack" = {}
 "~/.config/gh/config.yml" = {}
 "~/.config/homebrew" = {}
-"~/.config/hunk/config.toml" = {}
 "~/.config/git" = {}
 "~/.config/mise" = {}
 "~/.config/opencode/AGENTS.md" = {}
