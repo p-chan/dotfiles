@@ -11,7 +11,7 @@ id=$(jq -r '.tool_use_id // ""' <<<"$input")
 snapshot_dir="${TMPDIR:-/tmp}/claude-default-branch-change-$UID"
 snapshot="$snapshot_dir/$id"
 
-# 1 行目に HEAD、2 行目以降に、変更のあるファイルの内容のハッシュとパスを出力する
+# 1 行目に HEAD、2 行目以降に、変更のあるファイルの内容のチェックサム、サイズ、パスを出力する
 print_changes() {
   local path paths=()
 
@@ -23,12 +23,14 @@ print_changes() {
     if [[ -f $path && ! -L $path ]]; then
       paths+=("$path")
     else
-      printf '%s\t%s\n' "$(readlink "$path" || echo none)" "$path"
+      # シンボリックリンクはリンク先を比べる。削除されたファイルは空になる
+      printf '%s %s\n' "$(readlink -- "$path" | cksum)" "$path"
     fi
   done < <(git --no-optional-locks status --porcelain -z --no-renames --untracked-files=all)
 
   ((${#paths[@]})) || return 0
-  paste <(printf '%s\n' "${paths[@]}" | git hash-object --no-filters --stdin-paths) <(printf '%s\n' "${paths[@]}")
+  # 並行する別のセッションがファイルを消しても、残りのファイルを調べられるように cksum を使う
+  printf '%s\0' "${paths[@]}" | xargs -0 cksum -- 2>/dev/null
 }
 
 if [[ $event == PreToolUse ]]; then
@@ -55,6 +57,8 @@ if [[ $event == PreToolUse ]]; then
     printf '%s\n' "$root"
     print_changes
   } >"$snapshot"
+  # コマンドが拒否や中断をされると、実行後のフックが動かずに記録が残るので、古いものを消す
+  find "$snapshot_dir" -type f -mmin +1440 -delete
   exit 0
 fi
 
@@ -62,7 +66,7 @@ after=$(print_changes)
 # git pull などで HEAD が動いたときは、未コミットの変更に取り込まれた差分が混ざるので、比べない
 [[ ${before%%$'\n'*} == "${after%%$'\n'*}" ]] || exit 0
 
-files=$(grep -vxFf <(printf '%s\n' "$before") <<<"$after" | cut -f 2-)
+files=$(grep -vxFf <(printf '%s\n' "$before") <<<"$after" | cut -d " " -f 3-)
 [[ -n $files ]] || exit 0
 
 jq -n --arg event "$event" --arg branch "$branch" --arg root "$root" --arg files "$files" '{

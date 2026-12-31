@@ -85,6 +85,21 @@ test("元からある変更は、内容が変わったときだけ伝える", (t
   assert.deepEqual(run("git restore --staged --worktree a.txt && rm new.txt"), []);
 });
 
+test("特殊な名前のファイルがあっても、変更を伝える", (t) => {
+  const { sh, run } = createRepo(t);
+  sh("echo x > '\"draft.txt'; echo x > ./-dash.txt; ln -s a.txt ./-link; echo x > z.txt");
+  assert.deepEqual(run("echo y > z.txt"), ["z.txt"]);
+  assert.deepEqual(run("echo y > ./-dash.txt; ln -sfn b.txt ./-link"), ["-dash.txt", "-link"]);
+  assert.deepEqual(run("echo y > '\"draft.txt'"), ['"draft.txt']);
+});
+
+test("実行後のフックが動かずに残った古い記録を消す", (t) => {
+  const { repo, sh, run } = createRepo(t);
+  const snapshots = join(dirname(repo), "tmp", `claude-default-branch-change-${process.getuid?.()}`);
+  sh(`mkdir ${snapshots} && touch -t 202001010000 ${snapshots}/toolu_old`);
+  assert.deepEqual(run("true"), []);
+});
+
 test("gitignore されたファイルの変更は伝えない", (t) => {
   const { run } = createRepo(t);
   assert.deepEqual(run("echo x > ignored.txt"), []);
