@@ -29,6 +29,21 @@
           {
             "command": "bash \"$HOME/.claude/hooks/personal-sync-pr-after-push.sh\"",
             "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/personal-notify-default-branch-change.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/personal-notify-default-branch-change.sh",
+            "type": "command"
           }
         ],
         "matcher": "Bash"
@@ -77,6 +92,10 @@
           },
           {
             "command": "~/.claude/hooks/personal-block-main-working-tree-branch.sh",
+            "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/personal-notify-default-branch-change.sh",
             "type": "command"
           }
         ],
