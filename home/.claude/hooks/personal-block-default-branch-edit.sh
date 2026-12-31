@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 # main working tree のデフォルトブランチでのファイルの編集を禁止し、linked worktree で編集させる
+hooks_dir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
 file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // ""')
 [[ $file == /* ]] || exit 0
 
@@ -24,17 +25,9 @@ git_dir=$(git rev-parse --path-format=absolute --git-dir)
 common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
 [[ $git_dir == "$common_dir" ]] || exit 0
 
-# コミットかリモートがない作りたてのリポジトリは対象にしない
-git rev-parse --verify --quiet HEAD >/dev/null || exit 0
-[[ -n $(git remote) ]] || exit 0
-
-branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
-if default=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD); then
-  [[ $branch == "${default#origin/}" ]] || exit 0
-else
-  # git init で作ったリポジトリなどには origin/HEAD がないので、名前で判定する
-  [[ $branch == main || $branch == master ]] || exit 0
-fi
+# shellcheck source=personal-default-branch.sh
+source "$hooks_dir/personal-default-branch.sh"
+branch=$(print_current_default_branch) || exit 0
 
 # マシン固有の設定など、gitignore されたファイルは worktree で編集しても意味がない
 ! git check-ignore --quiet -- "$file" || exit 0
