@@ -3,7 +3,9 @@
 -- セッション名は次のように決める
 --   - ghq のリポジトリ（~/src/<host>/<org>/<repo> 以下）: <org>/<repo>
 --   - ホームディレクトリ: home
---   - それ以外: misc（セッション一覧の一番下に置く）
+--   - それ以外: misc
+--
+-- セッションは home、自分のリポジトリ（p-chan/*）、ほかのリポジトリ、misc の順に並べ、それぞれの中は名前のアルファベット順にする
 --
 -- タブの作業ディレクトリは、タブでフォーカスしているペインのシェルが OSC 7 で知らせるものを使う
 -- init.lua にはイベントが届かないので、`rex do organize-sessions.lua --all` で常駐させる
@@ -16,6 +18,7 @@ local HOME = os.getenv("HOME")
 local GHQ_ROOT = HOME .. "/src/"
 local HOME_LABEL = "home"
 local MISC_LABEL = "misc"
+local OWN_PREFIX = "p-chan/"
 
 local args = rex.args or {}
 local dry_run = args.dry_run == true or args.dry_run == "true"
@@ -120,14 +123,63 @@ local function find_session(label)
   return nil
 end
 
-local function keep_misc_last()
-  local sessions = list_sessions()
-  for i, session in ipairs(sessions) do
-    if session.label == MISC_LABEL then
-      if i ~= #sessions then
-        mutate("session.move", { session_id = session.session_id })
+-- 並び順のグループ。小さいほど上に置く
+local function sort_rank(label)
+  if label == HOME_LABEL then
+    return 0
+  end
+  if starts_with(label, OWN_PREFIX) then
+    return 1
+  end
+  if label == MISC_LABEL then
+    return 3
+  end
+  return 2
+end
+
+-- セッションをグループごとに、名前のアルファベット順（大文字と小文字は区別しない）に並べる
+local function sort_sessions()
+  local current, sorted = {}, {}
+  for _, session in ipairs(list_sessions()) do
+    if managed(session.session_id) then
+      local label = session.label or ""
+      local entry = {
+        id = session.session_id,
+        rank = sort_rank(label),
+        key = label:lower(),
+        index = #current,
+      }
+      table.insert(current, entry)
+      table.insert(sorted, entry)
+    end
+  end
+
+  table.sort(sorted, function(a, b)
+    if a.rank ~= b.rank then
+      return a.rank < b.rank
+    end
+    if a.key ~= b.key then
+      return a.key < b.key
+    end
+    return a.index < b.index
+  end)
+
+  -- 先頭から順に、位置が違うものだけを動かす
+  for i, session in ipairs(sorted) do
+    if current[i].id ~= session.id then
+      local _, err = mutate("session.move", {
+        session_id = session.id,
+        before_session_id = current[i].id,
+      })
+      if err then
+        return
       end
-      return
+      for j = i + 1, #current do
+        if current[j].id == session.id then
+          table.insert(current, i, table.remove(current, j))
+          break
+        end
+      end
     end
   end
 end
@@ -206,7 +258,7 @@ local function organize_window(session_id, window_id, following, block_id)
     if all_same then
       log("info", string.format("rename %s: %s -> %s", session_id, view.label, label))
       mutate("session.set_label", { session_id = session_id, label = label })
-      keep_misc_last()
+      sort_sessions()
       return
     end
     local created = mutate("session.create", { label = label })
@@ -235,7 +287,7 @@ local function organize_window(session_id, window_id, following, block_id)
     follow(destination, window_id)
   end
   destroy_if_empty(session_id)
-  keep_misc_last()
+  sort_sessions()
 end
 
 local function organize_session(session_id, following)
@@ -252,7 +304,7 @@ local function organize_all()
   for _, session in ipairs(list_sessions()) do
     organize_session(session.session_id, false)
   end
-  keep_misc_last()
+  sort_sessions()
 end
 
 -- cd したとき。フォーカスしているペインでなければ、タブの作業ディレクトリは変わらないので何もしない
@@ -272,12 +324,13 @@ end)
 -- 作ったのがアプリかエージェントかはイベントから分からないので、エージェントが作ったセッションでも表示が切り替わる
 rex.on("session_created", function(_, ev)
   organize_session(ev.session.session_id, true)
-  keep_misc_last()
+  sort_sessions()
 end)
 
 -- エージェントなどがセッションの名前を変えたら、作業ディレクトリに応じた名前に戻す
 rex.on("session_label_changed", function(ctx)
   organize_session(ctx.session_id, false)
+  sort_sessions()
 end)
 
 -- ほかのセッションを操作するには、接続をすべてのセッションに attach しておく必要がある

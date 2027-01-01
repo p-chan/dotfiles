@@ -294,3 +294,9 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 対象: `desktop`
 
 `dots up` を実行する。
+
+### 2027-01-01 Rex のセッションを自動で並べ替える
+
+対象: `desktop`
+
+`launchctl kickstart -k "gui/$(id -u)/dev.mise.rex-organize-sessions"` を実行し、常駐しているスクリプトを再起動する。再起動した時点で、手動で変えたセッションの並びは上書きされる。
