@@ -93,6 +93,7 @@ GUI アプリの一覧です。
 | Mimestream          | Homebrew     | ☐                | —                                  | —                                                                    |
 | Rex                 | Homebrew     | ☐                | `~/.config/rex`                    | —                                                                    |
 | Slack               | Homebrew     | ✅               | —                                  | [docs/apps/slack.md](docs/apps/slack.md)                             |
+| T3 Code             | Homebrew     | ☐                | —                                  | —                                                                    |
 | Tinycast            | Homebrew     | ✅               | `~/.config/tinycast/settings.json` | [docs/apps/tinycast.md](docs/apps/tinycast.md)                       |
 | Xcode               | 手動         | ☐                | —                                  | [docs/apps/xcode.md](docs/apps/xcode.md)                             |
 | Zed                 | Homebrew     | ☐                | `~/.config/zed/settings.json`      | —                                                                    |

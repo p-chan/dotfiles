@@ -288,3 +288,9 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 ### 2026-12-30 Hunk を削除
 
 `mise uninstall --all npm:hunkdiff` と `rm -rf ~/.config/hunk ~/.hunk` を実行する。`git diff` などのページャーは Git 標準の `less` に戻る。
+
+### 2027-01-01 T3 Code を追加
+
+対象: `desktop`
+
+`dots up` を実行する。
