@@ -300,3 +300,7 @@ Herdr のセッションをすべて終了してから、次の手順を順に�
 対象: `desktop`
 
 `launchctl kickstart -k "gui/$(id -u)/dev.mise.rex-organize-sessions"` を実行し、常駐しているスクリプトを再起動する。再起動した時点で、手動で変えたセッションの並びは上書きされる。
+
+### 2027-01-02 GitHub Copilot CLI と copilot-review スキルを削除
+
+`mise uninstall --all github:github/copilot-cli` と `rm -rf ~/.agents/skills/copilot-review` を実行する。Copilot CLI の設定とセッション履歴は `~/.copilot` に残るので、不要なら削除する。
